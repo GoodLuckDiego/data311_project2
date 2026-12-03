@@ -245,7 +245,7 @@ def show_route_map(result, origin, destination, destination_name):
                     )
 
 st.title("Nearby Places and Travel Times")
-st.sidebar.markdown("## Input your home/ permanet address")
+st.sidebar.markdown("## Input your home/ permanent address")
 
 with st.sidebar.form("places_search"):
     origin_address = st.text_input(
