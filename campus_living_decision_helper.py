@@ -27,7 +27,7 @@ Integrated commuter survey feature:
 
 Install:
     pip install streamlit pandas numpy matplotlib requests pydeck polyline folium streamlit-folium
-
+    
 Run from the project directory:
     streamlit run app.py
 """
