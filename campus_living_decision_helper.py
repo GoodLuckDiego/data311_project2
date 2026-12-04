@@ -1,36 +1,3 @@
-"""
-DATA 311 — Campus Living Decision Helper
-========================================
-
-Integrated Streamlit application.
-
-Existing Campus Living Decision Helper features retained:
-  * Census geocoding for a user-entered home address
-  * Nearby saved-destination search (supermarkets, department stores, gas stations)
-  * Valhalla walking, biking, and driving route calculations
-  * Pydeck route visualization
-  * Campus-living question and simulated commuting-time analysis
-  * External car ownership / commuting cost resources
-
-Integrated commuter survey feature:
-  * Folium map with Esri Street Map and Esri Imagery layers
-  * Clustered blue bus markers for survey origins
-  * Library marker and 0.5-mile buffer
-  * Hover tooltip contains ONLY:
-      1. Geocode Location
-      2. Valhalla Network Routes
-      3. Nearest HTA Transit Stop
-  * Enriched CSV download and local HTML map export
-  * Cached Valhalla results and GTFS stop lookup
-  * No OTP, scheduled transit, origin-to-library distance display,
-    origin-to-library dashed lines, or transit itineraries.
-
-Install:
-    pip install streamlit pandas numpy matplotlib requests pydeck polyline folium streamlit-folium
-    
-Run from the project directory:
-    streamlit run app.py
-"""
 
 from __future__ import annotations
 
@@ -70,18 +37,17 @@ st.title("Campus Living Decision Helper")
 VALHALLA_URL = "https://valhalla1.openstreetmap.de"
 REQUEST_TIMEOUT_SECONDS = 60
 
-# Keep the library coordinates from the original Folium commuter map.
-# Verify these against the library entrance before using the distances.
 LIBRARY_LAT = 40.8754
 LIBRARY_LON = -124.0785
 DESTINATION_NAME = "Cal Poly Humboldt — Library"
-LIBRARY_BUFFER_METERS = 804.67  # 0.5 miles
+LIBRARY_BUFFER_METERS = 804.67
 
-# Survey data / export locations. These are editable for the local project.
 PROJECT_DIR = Path(__file__).resolve().parent
+
 COMMUTER_SURVEY_CSV = (
     PROJECT_DIR / "data" / "Latitude and Longitude Transit.csv"
 )
+
 OUTPUT_DIR = (
     Path.home()
     / "OneDrive"
@@ -90,12 +56,10 @@ OUTPUT_DIR = (
     / "data"
     / "processed"
 )
-# Set this to the actual directory or ZIP file if you have downloaded HTA GTFS.
+
 GTFS_LOCAL_PATH = PROJECT_DIR / "data" / "raw" / "hta_gtfs"
 GTFS_LOCAL_ZIP = PROJECT_DIR / "data" / "raw" / "hta_gtfs.zip"
 
-# These feed URLs are configurable. If the provider changes its URL, update
-# these values or place an extracted GTFS feed in GTFS_LOCAL_PATH.
 HTA_GTFS_URLS = [
     "https://hta.optibus.co/public_api/v1/feeds/gtfs",
     (
@@ -128,22 +92,35 @@ def safe_float(value: Any) -> float | None:
         return None
 
 
-def format_metric(value: Any, digits: int = 2, suffix: str = "") -> str:
+def format_metric(
+    value: Any,
+    digits: int = 2,
+    suffix: str = ""
+) -> str:
     number = safe_float(value)
-    return "Unavailable" if number is None else f"{number:,.{digits}f}{suffix}"
+    return (
+        "Unavailable"
+        if number is None
+        else f"{number:,.{digits}f}{suffix}"
+    )
 
 
 def straight_line_miles(origin: dict, destination: dict) -> float:
     """Approximate great-circle distance in miles."""
+
     lat1 = radians(float(origin["lat"]))
     lat2 = radians(float(destination["lat"]))
+
     delta_lat = lat2 - lat1
-    delta_lon = radians(float(destination["lon"]) - float(origin["lon"]))
+    delta_lon = radians(
+        float(destination["lon"]) - float(origin["lon"])
+    )
 
     a = (
         sin(delta_lat / 2) ** 2
         + cos(lat1) * cos(lat2) * sin(delta_lon / 2) ** 2
     )
+
     return 3958.8 * 2 * atan2(
         sqrt(max(0, a)),
         sqrt(max(0, 1 - a)),
@@ -157,6 +134,7 @@ def coordinate_key(lat: float, lon: float) -> str:
 def html_value(value: Any) -> str:
     if value is None or pd.isna(value) or str(value).strip() == "":
         return "Unavailable"
+
     return html.escape(str(value))
 
 
@@ -164,8 +142,14 @@ def html_value(value: Any) -> str:
 # 3. ORIGINAL CAMPUS LIVING HELPER — VALHALLA ROUTING
 # =============================================================================
 
-def valhalla_route(origin: dict, destination: dict, costing: str = "pedestrian") -> dict:
+def valhalla_route(
+    origin: dict,
+    destination: dict,
+    costing: str = "pedestrian"
+) -> dict:
+
     """Request a route between two latitude/longitude locations."""
+
     payload = {
         "locations": [
             {"lat": origin["lat"], "lon": origin["lon"]},
@@ -180,13 +164,18 @@ def valhalla_route(origin: dict, destination: dict, costing: str = "pedestrian")
         json=payload,
         timeout=REQUEST_TIMEOUT_SECONDS,
     )
+
     response.raise_for_status()
+
     return response.json()
 
 
 def summarize_route(result: dict) -> dict:
+
     """Return route distance and estimated travel time."""
+
     summary = result["trip"]["summary"]
+
     return {
         "distance_miles": float(summary["length"]),
         "time_minutes": float(summary["time"]) / 60,
@@ -194,7 +183,9 @@ def summarize_route(result: dict) -> dict:
 
 
 def geocode_address(address: str) -> tuple[dict, str]:
+
     """Convert a U.S. street address into coordinates using the Census API."""
+
     response = SESSION.get(
         "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
         params={
@@ -204,7 +195,9 @@ def geocode_address(address: str) -> tuple[dict, str]:
         },
         timeout=30,
     )
+
     response.raise_for_status()
+
     matches = response.json()["result"]["addressMatches"]
 
     if not matches:
@@ -212,6 +205,7 @@ def geocode_address(address: str) -> tuple[dict, str]:
             f"Could not find: {address}. Include the street number, street "
             "name, city, and state."
         )
+
     if len(matches) > 1:
         raise ValueError(
             f"More than one match found for: {address}. Add a ZIP code or "
@@ -219,6 +213,7 @@ def geocode_address(address: str) -> tuple[dict, str]:
         )
 
     match = matches[0]
+
     return {
         "lat": float(match["coordinates"]["y"]),
         "lon": float(match["coordinates"]["x"]),
@@ -235,7 +230,9 @@ def find_saved_places(
     radius_miles: float,
     category: str,
 ) -> list[dict]:
+
     """Find nearby destinations from the project's destinations.csv."""
+
     csv_path = PROJECT_DIR / "data" / "raw" / "destinations.csv"
 
     if not csv_path.is_file():
@@ -245,7 +242,9 @@ def find_saved_places(
         )
 
     destinations = pd.read_csv(csv_path)
+
     required = {"category", "lat", "lon", "name"}
+
     if not required.issubset(destinations.columns):
         raise ValueError(
             "destinations.csv must contain: "
@@ -257,11 +256,14 @@ def find_saved_places(
     ].copy()
 
     origin = {"lat": lat, "lon": lon}
+
     places = []
 
     for place in matching.to_dict(orient="records"):
+
         place_lat = safe_float(place.get("lat"))
         place_lon = safe_float(place.get("lon"))
+
         if place_lat is None or place_lon is None:
             continue
 
@@ -269,25 +271,52 @@ def find_saved_places(
             origin,
             {"lat": place_lat, "lon": place_lon},
         )
+
         if distance <= radius_miles:
+
             place["lat"] = place_lat
             place["lon"] = place_lon
             place["straight_line_miles"] = distance
+
             places.append(place)
 
-    return sorted(places, key=lambda place: place["straight_line_miles"])
+    return sorted(
+        places,
+        key=lambda place: place["straight_line_miles"]
+    )
 
 
-def find_supermarkets(lat: float, lon: float, radius_miles: float) -> list[dict]:
-    return find_saved_places(lat, lon, radius_miles, "supermarket")[:10]
+def find_supermarkets(
+    lat: float,
+    lon: float,
+    radius_miles: float
+) -> list[dict]:
+
+    return find_saved_places(
+        lat, lon, radius_miles, "supermarket"
+    )[:10]
 
 
-def find_department_stores(lat: float, lon: float, radius_miles: float) -> list[dict]:
-    return find_saved_places(lat, lon, radius_miles, "department_store")
+def find_department_stores(
+    lat: float,
+    lon: float,
+    radius_miles: float
+) -> list[dict]:
+
+    return find_saved_places(
+        lat, lon, radius_miles, "department_store"
+    )
 
 
-def find_gas_stations(lat: float, lon: float, radius_miles: float) -> list[dict]:
-    return find_saved_places(lat, lon, radius_miles, "gas_station")
+def find_gas_stations(
+    lat: float,
+    lon: float,
+    radius_miles: float
+) -> list[dict]:
+
+    return find_saved_places(
+        lat, lon, radius_miles, "gas_station"
+    )
 
 
 # =============================================================================
@@ -300,14 +329,25 @@ def show_route_map(
     destination: dict,
     destination_name: str,
 ) -> None:
+
     """Display Valhalla's route and its endpoints using Pydeck."""
+
     paths = []
 
     for leg in result["trip"].get("legs", []):
-        coordinates = polyline.decode(leg["shape"], precision=6)
+
+        coordinates = polyline.decode(
+            leg["shape"],
+            precision=6
+        )
+
         path = [[lon, lat] for lat, lon in coordinates]
+
         if path:
-            paths.append({"path": path, "label": "Calculated route"})
+            paths.append({
+                "path": path,
+                "label": "Calculated route"
+            })
 
     if not paths:
         st.warning(
@@ -338,6 +378,7 @@ def show_route_map(
         width_max_pixels=4,
         pickable=True,
     )
+
     marker_layer = pdk.Layer(
         "ScatterplotLayer",
         data=markers,
@@ -349,16 +390,26 @@ def show_route_map(
         pickable=True,
     )
 
-    points = [point for route in paths for point in route["path"]]
-    points.extend(marker["position"] for marker in markers)
+    points = [
+        point
+        for route in paths
+        for point in route["path"]
+    ]
+
+    points.extend(
+        marker["position"] for marker in markers
+    )
 
     if len({tuple(point) for point in points}) == 1:
+
         view = pdk.ViewState(
             longitude=points[0][0],
             latitude=points[0][1],
             zoom=15,
         )
+
     else:
+
         view = pdk.data_utils.compute_view(points)
         view.zoom = min(view.zoom - 0.5, 16)
 
@@ -372,6 +423,7 @@ def show_route_map(
         ),
         height=450,
     )
+
     st.caption(
         "Blue: calculated route · Green: starting address · Red: destination. "
         "Address pins may be slightly away from the routed street or path."
@@ -387,41 +439,57 @@ def find_column(
     candidates: list[str],
     required: bool = True,
 ) -> str | None:
+
     """Find a column without depending on capitalization or surrounding spaces."""
+
     normalized = {
-        str(column).strip().lower(): column for column in dataframe.columns
+        str(column).strip().lower(): column
+        for column in dataframe.columns
     }
+
     for candidate in candidates:
+
         match = normalized.get(candidate.strip().lower())
+
         if match is not None:
             return match
+
     if required:
         raise ValueError(
             f"Could not find any of these columns: {candidates}. "
             f"Available columns: {list(dataframe.columns)}"
         )
+
     return None
 
 
-def load_survey_dataframe(uploaded_file=None) -> pd.DataFrame:
-    if uploaded_file is not None:
-        dataframe = pd.read_csv(uploaded_file)
-    else:
-        if not COMMUTER_SURVEY_CSV.exists():
-            raise FileNotFoundError(
-                "The commuter survey CSV was not found at:\n"
-                f"{COMMUTER_SURVEY_CSV}\n\n"
-                "Upload the CSV in the Commuter Survey Map tab or update "
-                "COMMUTER_SURVEY_CSV near the top of this script."
-            )
-        dataframe = pd.read_csv(COMMUTER_SURVEY_CSV)
+def load_survey_dataframe() -> pd.DataFrame:
+
+    """
+    Load the commuter survey exclusively from the configured CSV path.
+
+    No user-facing file upload is provided.
+    """
+
+    if not COMMUTER_SURVEY_CSV.is_file():
+
+        raise FileNotFoundError(
+            "The configured commuter survey data file could not be found. "
+            "Please contact the application administrator."
+        )
+
+    dataframe = pd.read_csv(COMMUTER_SURVEY_CSV)
 
     lat_col = find_column(
-        dataframe, ["latitude", "lat", "Latitude", "LATITUDE"]
+        dataframe,
+        ["latitude", "lat", "Latitude", "LATITUDE"]
     )
+
     lon_col = find_column(
-        dataframe, ["longitude", "lon", "long", "Longitude", "LONGITUDE"]
+        dataframe,
+        ["longitude", "lon", "long", "Longitude", "LONGITUDE"]
     )
+
     geocode_col = find_column(
         dataframe,
         ["geocode_location", "geocode location", "Geocode Location"],
@@ -429,69 +497,125 @@ def load_survey_dataframe(uploaded_file=None) -> pd.DataFrame:
     )
 
     if geocode_col is None:
-        # Do not fabricate a street/intersection geocode. Keep the required
-        # field in the output and show a clear unavailable value.
+
         dataframe["geocode_location"] = "Unavailable"
         geocode_col = "geocode_location"
 
     dataframe = dataframe.copy()
-    dataframe["_latitude"] = pd.to_numeric(dataframe[lat_col], errors="coerce")
-    dataframe["_longitude"] = pd.to_numeric(dataframe[lon_col], errors="coerce")
-    dataframe["_geocode_location"] = dataframe[geocode_col].fillna("Unavailable")
+
+    dataframe["_latitude"] = pd.to_numeric(
+        dataframe[lat_col],
+        errors="coerce"
+    )
+
+    dataframe["_longitude"] = pd.to_numeric(
+        dataframe[lon_col],
+        errors="coerce"
+    )
+
+    dataframe["_geocode_location"] = (
+        dataframe[geocode_col].fillna("Unavailable")
+    )
 
     valid = (
         dataframe["_latitude"].between(-90, 90)
         & dataframe["_longitude"].between(-180, 180)
     )
+
     dataframe["_coordinate_valid"] = valid
+
     return dataframe
 
 
-def _extract_gtfs_zip(zip_path: Path, destination: Path) -> Path:
+def _extract_gtfs_zip(
+    zip_path: Path,
+    destination: Path
+) -> Path:
+
     destination.mkdir(parents=True, exist_ok=True)
+
     with zipfile.ZipFile(zip_path) as archive:
         archive.extractall(destination)
 
-    # Some feeds wrap the GTFS text files in a single top-level directory.
     if (destination / "stops.txt").exists():
         return destination
 
     stop_files = list(destination.rglob("stops.txt"))
+
     if stop_files:
         return stop_files[0].parent
-    raise ValueError("The selected ZIP does not contain a GTFS stops.txt file.")
+
+    raise ValueError(
+        "The selected ZIP does not contain a GTFS stops.txt file."
+    )
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def load_gtfs_stops_cached(local_directory: str, local_zip: str) -> pd.DataFrame:
+def load_gtfs_stops_cached(
+    local_directory: str,
+    local_zip: str
+) -> pd.DataFrame:
+
     """Load stop locations and route labels from a local or downloaded GTFS feed."""
+
     directory = Path(local_directory)
     zip_file = Path(local_zip)
 
     if (directory / "stops.txt").exists():
+
         gtfs_folder = directory
+
     elif zip_file.exists():
-        gtfs_folder = _extract_gtfs_zip(zip_file, directory)
+
+        gtfs_folder = _extract_gtfs_zip(
+            zip_file,
+            directory
+        )
+
     else:
+
         directory.mkdir(parents=True, exist_ok=True)
+
         last_error = None
         downloaded = False
 
         for url in HTA_GTFS_URLS:
+
             try:
-                response = SESSION.get(url, timeout=90)
+
+                response = SESSION.get(
+                    url,
+                    timeout=90
+                )
+
                 response.raise_for_status()
+
                 if not response.content.startswith(b"PK"):
-                    raise ValueError("The response was not a GTFS ZIP archive.")
-                zip_file.parent.mkdir(parents=True, exist_ok=True)
+                    raise ValueError(
+                        "The response was not a GTFS ZIP archive."
+                    )
+
+                zip_file.parent.mkdir(
+                    parents=True,
+                    exist_ok=True
+                )
+
                 zip_file.write_bytes(response.content)
-                gtfs_folder = _extract_gtfs_zip(zip_file, directory)
+
+                gtfs_folder = _extract_gtfs_zip(
+                    zip_file,
+                    directory
+                )
+
                 downloaded = True
                 break
+
             except Exception as error:
+
                 last_error = error
 
         if not downloaded:
+
             raise RuntimeError(
                 "Could not load HTA GTFS from the configured URLs. "
                 "Download the current GTFS ZIP and place it at "
@@ -500,23 +624,48 @@ def load_gtfs_stops_cached(local_directory: str, local_zip: str) -> pd.DataFrame
             )
 
     def read_table(name: str) -> pd.DataFrame:
+
         path = gtfs_folder / name
-        return pd.read_csv(path, dtype=str, low_memory=False) if path.exists() else pd.DataFrame()
+
+        return (
+            pd.read_csv(path, dtype=str, low_memory=False)
+            if path.exists()
+            else pd.DataFrame()
+        )
 
     stops = read_table("stops.txt")
     trips = read_table("trips.txt")
     routes = read_table("routes.txt")
     stop_times = read_table("stop_times.txt")
 
-    required = {"stop_id", "stop_name", "stop_lat", "stop_lon"}
+    required = {
+        "stop_id",
+        "stop_name",
+        "stop_lat",
+        "stop_lon"
+    }
+
     if not required.issubset(stops.columns):
+
         raise ValueError(
-            f"GTFS stops.txt is missing required fields: {required - set(stops.columns)}"
+            f"GTFS stops.txt is missing required fields: "
+            f"{required - set(stops.columns)}"
         )
 
-    stops["stop_lat"] = pd.to_numeric(stops["stop_lat"], errors="coerce")
-    stops["stop_lon"] = pd.to_numeric(stops["stop_lon"], errors="coerce")
-    stops = stops.dropna(subset=["stop_lat", "stop_lon"]).copy()
+    stops["stop_lat"] = pd.to_numeric(
+        stops["stop_lat"],
+        errors="coerce"
+    )
+
+    stops["stop_lon"] = pd.to_numeric(
+        stops["stop_lon"],
+        errors="coerce"
+    )
+
+    stops = stops.dropna(
+        subset=["stop_lat", "stop_lon"]
+    ).copy()
+
     stops["routes_serving_stop"] = ""
 
     if (
@@ -527,74 +676,140 @@ def load_gtfs_stops_cached(local_directory: str, local_zip: str) -> pd.DataFrame
         and "route_id" in routes.columns
         and {"trip_id", "stop_id"}.issubset(stop_times.columns)
     ):
+
         route_cols = [
-            col for col in
-            ["route_id", "route_short_name", "route_long_name"]
+            col
+            for col in [
+                "route_id",
+                "route_short_name",
+                "route_long_name"
+            ]
             if col in routes.columns
         ]
-        trip_routes = trips[["trip_id", "route_id"]].merge(
+
+        trip_routes = trips[
+            ["trip_id", "route_id"]
+        ].merge(
             routes[route_cols].drop_duplicates("route_id"),
             on="route_id",
             how="left",
         )
+
         if "route_short_name" in trip_routes:
-            short_name = trip_routes["route_short_name"].fillna("").str.strip()
+
+            short_name = (
+                trip_routes["route_short_name"]
+                .fillna("")
+                .str.strip()
+            )
+
         else:
+
             short_name = trip_routes["route_id"].fillna("")
+
         if "route_long_name" in trip_routes:
-            long_name = trip_routes["route_long_name"].fillna("").str.strip()
+
+            long_name = (
+                trip_routes["route_long_name"]
+                .fillna("")
+                .str.strip()
+            )
+
         else:
-            long_name = pd.Series("", index=trip_routes.index)
+
+            long_name = pd.Series(
+                "",
+                index=trip_routes.index
+            )
 
         trip_routes["route_label"] = (
-            short_name.where(short_name.ne(""), trip_routes["route_id"].fillna(""))
-            + " " + long_name
+            short_name.where(
+                short_name.ne(""),
+                trip_routes["route_id"].fillna("")
+            )
+            + " "
+            + long_name
         ).str.strip()
 
         stop_routes = (
             stop_times[["trip_id", "stop_id"]]
             .drop_duplicates()
             .merge(
-                trip_routes[["trip_id", "route_label"]].drop_duplicates(),
+                trip_routes[
+                    ["trip_id", "route_label"]
+                ].drop_duplicates(),
                 on="trip_id",
                 how="left",
             )
             .dropna(subset=["route_label"])
             .groupby("stop_id")["route_label"]
-            .apply(lambda values: "; ".join(sorted(set(values))))
+            .apply(
+                lambda values: "; ".join(
+                    sorted(set(values))
+                )
+            )
             .to_dict()
         )
+
         stops["routes_serving_stop"] = (
-            stops["stop_id"].map(stop_routes).fillna("")
+            stops["stop_id"]
+            .map(stop_routes)
+            .fillna("")
         )
 
-    return stops[["stop_name", "stop_lat", "stop_lon", "routes_serving_stop"]]
+    return stops[
+        [
+            "stop_name",
+            "stop_lat",
+            "stop_lon",
+            "routes_serving_stop"
+        ]
+    ]
 
 
-def nearest_transit_stop(lat: float, lon: float, stops: pd.DataFrame) -> dict:
+def nearest_transit_stop(
+    lat: float,
+    lon: float,
+    stops: pd.DataFrame
+) -> dict:
+
     """Return the closest GTFS stop and straight-line distance from a survey origin."""
+
     if stops.empty:
+
         return {
             "nearest_stop_name": None,
             "nearest_stop_straight_line_miles": None,
             "nearest_stop_routes": None,
         }
 
-    origin = {"lat": lat, "lon": lon}
+    origin = {
+        "lat": lat,
+        "lon": lon
+    }
+
     distances = stops.apply(
         lambda stop: straight_line_miles(
             origin,
-            {"lat": float(stop["stop_lat"]), "lon": float(stop["stop_lon"])},
+            {
+                "lat": float(stop["stop_lat"]),
+                "lon": float(stop["stop_lon"])
+            },
         ),
         axis=1,
     )
+
     nearest_index = distances.idxmin()
     nearest = stops.loc[nearest_index]
 
     return {
         "nearest_stop_name": str(nearest["stop_name"]),
-        "nearest_stop_straight_line_miles": float(distances.loc[nearest_index]),
-        "nearest_stop_routes": str(nearest.get("routes_serving_stop", "")),
+        "nearest_stop_straight_line_miles": float(
+            distances.loc[nearest_index]
+        ),
+        "nearest_stop_routes": str(
+            nearest.get("routes_serving_stop", "")
+        ),
     }
 
 
@@ -603,18 +818,36 @@ def nearest_transit_stop(lat: float, lon: float, stops: pd.DataFrame) -> dict:
 # =============================================================================
 
 def read_json_cache(path: Path) -> dict:
+
     if not path.exists():
         return {}
+
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(
+            path.read_text(encoding="utf-8")
+        )
+
     except (OSError, json.JSONDecodeError):
         return {}
 
 
-def write_json_cache(path: Path, cache: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+def write_json_cache(
+    path: Path,
+    cache: dict
+) -> None:
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
     temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(cache, indent=2), encoding="utf-8")
+
+    temporary.write_text(
+        json.dumps(cache, indent=2),
+        encoding="utf-8"
+    )
+
     temporary.replace(path)
 
 
@@ -625,26 +858,44 @@ def commuter_valhalla_route(
     cache: dict,
     cache_path: Path,
 ) -> dict:
+
     key = (
         f"{coordinate_key(lat, lon)}|{costing}|"
         f"{LIBRARY_LAT:.6f},{LIBRARY_LON:.6f}"
     )
+
     if key in cache:
         return cache[key]
 
-    origin = {"lat": lat, "lon": lon}
-    destination = {"lat": LIBRARY_LAT, "lon": LIBRARY_LON}
+    origin = {
+        "lat": lat,
+        "lon": lon
+    }
+
+    destination = {
+        "lat": LIBRARY_LAT,
+        "lon": LIBRARY_LON
+    }
 
     try:
-        result = valhalla_route(origin, destination, costing)
+
+        result = valhalla_route(
+            origin,
+            destination,
+            costing
+        )
+
         summary = summarize_route(result)
+
         route_result = {
             "status": "ok",
             "route_miles": summary["distance_miles"],
             "time_minutes": summary["time_minutes"],
             "error": None,
         }
+
     except Exception as error:
+
         route_result = {
             "status": "error",
             "route_miles": None,
@@ -653,38 +904,68 @@ def commuter_valhalla_route(
         }
 
     cache[key] = route_result
-    write_json_cache(cache_path, cache)
+
+    write_json_cache(
+        cache_path,
+        cache
+    )
+
     time.sleep(VALHALLA_DELAY_SECONDS)
+
     return route_result
 
 
 def calculate_commuter_metrics(
     survey: pd.DataFrame,
     stops: pd.DataFrame,
-    progress_callback=None,
+    progress_callback=None
 ) -> pd.DataFrame:
-    cache_path = OUTPUT_DIR / "routing_cache" / "valhalla_routes.json"
+
+    cache_path = (
+        OUTPUT_DIR
+        / "routing_cache"
+        / "valhalla_routes.json"
+    )
+
     cache = read_json_cache(cache_path)
 
-    valid = survey.loc[survey["_coordinate_valid"]]
+    valid = survey.loc[
+        survey["_coordinate_valid"]
+    ]
+
     unique_origins = (
-        valid[["_latitude", "_longitude"]]
+        valid[
+            ["_latitude", "_longitude"]
+        ]
         .drop_duplicates()
-        .sort_values(["_latitude", "_longitude"])
+        .sort_values(
+            ["_latitude", "_longitude"]
+        )
         .reset_index(drop=True)
     )
 
     results_by_coordinate = {}
+
     total = len(unique_origins)
 
     for index, (lat, lon) in enumerate(
-        unique_origins[["_latitude", "_longitude"]].itertuples(
-            index=False, name=None
+        unique_origins[
+            ["_latitude", "_longitude"]
+        ].itertuples(
+            index=False,
+            name=None
         ),
         start=1,
     ):
-        lat, lon = float(lat), float(lon)
-        coordinate = coordinate_key(lat, lon)
+
+        lat = float(lat)
+        lon = float(lon)
+
+        coordinate = coordinate_key(
+            lat,
+            lon
+        )
+
         row_metrics = {}
 
         for costing, prefix in (
@@ -692,45 +973,96 @@ def calculate_commuter_metrics(
             ("bicycle", "bike"),
             ("auto", "drive"),
         ):
-            route = commuter_valhalla_route(
-                lat, lon, costing, cache, cache_path
-            )
-            row_metrics[f"{prefix}_route_status"] = route["status"]
-            row_metrics[f"{prefix}_route_miles"] = route["route_miles"]
-            row_metrics[f"{prefix}_time_minutes"] = route["time_minutes"]
-            row_metrics[f"{prefix}_route_error"] = route["error"]
 
-        row_metrics.update(nearest_transit_stop(lat, lon, stops))
+            route = commuter_valhalla_route(
+                lat,
+                lon,
+                costing,
+                cache,
+                cache_path
+            )
+
+            row_metrics[
+                f"{prefix}_route_status"
+            ] = route["status"]
+
+            row_metrics[
+                f"{prefix}_route_miles"
+            ] = route["route_miles"]
+
+            row_metrics[
+                f"{prefix}_time_minutes"
+            ] = route["time_minutes"]
+
+            row_metrics[
+                f"{prefix}_route_error"
+            ] = route["error"]
+
+        row_metrics.update(
+            nearest_transit_stop(
+                lat,
+                lon,
+                stops
+            )
+        )
+
         results_by_coordinate[coordinate] = row_metrics
 
         if progress_callback is not None:
-            progress_callback(index / max(total, 1))
+
+            progress_callback(
+                index / max(total, 1)
+            )
 
     metric_rows = [
-        {"_coordinate_key": key, **value}
+        {
+            "_coordinate_key": key,
+            **value
+        }
         for key, value in results_by_coordinate.items()
     ]
+
     metrics = pd.DataFrame(metric_rows)
 
     enriched = survey.copy()
+
     enriched["_coordinate_key"] = None
+
     valid_mask = enriched["_coordinate_valid"]
-    enriched.loc[valid_mask, "_coordinate_key"] = enriched.loc[
-        valid_mask, ["_latitude", "_longitude"]
+
+    enriched.loc[
+        valid_mask,
+        "_coordinate_key"
+    ] = enriched.loc[
+        valid_mask,
+        ["_latitude", "_longitude"]
     ].apply(
-        lambda row: coordinate_key(row["_latitude"], row["_longitude"]),
+        lambda row: coordinate_key(
+            row["_latitude"],
+            row["_longitude"]
+        ),
         axis=1,
     )
 
     if metrics.empty:
+
         for column in [
-            "walk_route_status", "walk_route_miles", "walk_time_minutes",
-            "bike_route_status", "bike_route_miles", "bike_time_minutes",
-            "drive_route_status", "drive_route_miles", "drive_time_minutes",
-            "nearest_stop_name", "nearest_stop_straight_line_miles",
+            "walk_route_status",
+            "walk_route_miles",
+            "walk_time_minutes",
+            "bike_route_status",
+            "bike_route_miles",
+            "bike_time_minutes",
+            "drive_route_status",
+            "drive_route_miles",
+            "drive_time_minutes",
+            "nearest_stop_name",
+            "nearest_stop_straight_line_miles",
             "nearest_stop_routes",
         ]:
+
             enriched[column] = None
+
         return enriched
 
     enriched = enriched.merge(
@@ -739,6 +1071,7 @@ def calculate_commuter_metrics(
         how="left",
         validate="many_to_one",
     )
+
     return enriched
 
 
@@ -747,38 +1080,57 @@ def calculate_commuter_metrics(
 # =============================================================================
 
 def build_commuter_tooltip(row: pd.Series) -> str:
+
     """Construct an HTML tooltip containing only the requested information."""
+
     return f"""
     <div style="
         width:320px;max-width:320px;
         font-family:Arial,sans-serif;font-size:12px;
         line-height:1.5;white-space:normal;color:#222;
     ">
+
       <div style="
           font-size:14px;font-weight:bold;
           border-bottom:1px solid #777;
           padding-bottom:5px;margin-bottom:7px;
       ">Geocode Location</div>
+
       <div>{html_value(row.get('_geocode_location'))}</div>
 
       <div style="margin-top:9px;font-weight:bold;">
         Valhalla Network Routes
       </div>
-      <div>Walking: {format_metric(row.get('walk_route_miles'), 2, ' mi')} ·
-        {format_metric(row.get('walk_time_minutes'), 1, ' min')}</div>
-      <div>Bicycling: {format_metric(row.get('bike_route_miles'), 2, ' mi')} ·
-        {format_metric(row.get('bike_time_minutes'), 1, ' min')}</div>
-      <div>Driving: {format_metric(row.get('drive_route_miles'), 2, ' mi')} ·
-        {format_metric(row.get('drive_time_minutes'), 1, ' min')}</div>
+
+      <div>Walking:
+        {format_metric(row.get('walk_route_miles'), 2, ' mi')} ·
+        {format_metric(row.get('walk_time_minutes'), 1, ' min')}
+      </div>
+
+      <div>Bicycling:
+        {format_metric(row.get('bike_route_miles'), 2, ' mi')} ·
+        {format_metric(row.get('bike_time_minutes'), 1, ' min')}
+      </div>
+
+      <div>Driving:
+        {format_metric(row.get('drive_route_miles'), 2, ' mi')} ·
+        {format_metric(row.get('drive_time_minutes'), 1, ' min')}
+      </div>
 
       <div style="margin-top:9px;font-weight:bold;">
         Nearest HTA Transit Stop
       </div>
+
       <div>{html_value(row.get('nearest_stop_name'))}</div>
+
       <div>Stop distance (straight-line):
-        {format_metric(row.get('nearest_stop_straight_line_miles'), 2, ' mi')}</div>
+        {format_metric(row.get('nearest_stop_straight_line_miles'), 2, ' mi')}
+      </div>
+
       <div>Routes serving stop:
-        {html_value(row.get('nearest_stop_routes'))}</div>
+        {html_value(row.get('nearest_stop_routes'))}
+      </div>
+
     </div>
     """
 
@@ -787,8 +1139,12 @@ def build_commuter_tooltip(row: pd.Series) -> str:
 # 9. COMMUTER SURVEY — FOLIUM MAP AND EXPORTS
 # =============================================================================
 
-def build_commuter_folium_map(enriched: pd.DataFrame) -> folium.Map:
+def build_commuter_folium_map(
+    enriched: pd.DataFrame
+) -> folium.Map:
+
     """Build the interactive survey map. No origin-to-library lines are drawn."""
+
     map_object = folium.Map(
         location=[40.8665, -124.0828],
         zoom_start=11,
@@ -819,17 +1175,27 @@ def build_commuter_folium_map(enriched: pd.DataFrame) -> folium.Map:
     ).add_to(map_object)
 
     folium.Marker(
-        location=[LIBRARY_LAT, LIBRARY_LON],
+        location=[
+            LIBRARY_LAT,
+            LIBRARY_LON
+        ],
         tooltip=DESTINATION_NAME,
         popup=folium.Popup(
             f"<b>{html.escape(DESTINATION_NAME)}</b>",
             max_width=300,
         ),
-        icon=folium.Icon(color="red", icon="book", prefix="fa"),
+        icon=folium.Icon(
+            color="red",
+            icon="book",
+            prefix="fa"
+        ),
     ).add_to(map_object)
 
     folium.Circle(
-        location=[LIBRARY_LAT, LIBRARY_LON],
+        location=[
+            LIBRARY_LAT,
+            LIBRARY_LON
+        ],
         radius=LIBRARY_BUFFER_METERS,
         color="red",
         weight=2,
@@ -844,11 +1210,22 @@ def build_commuter_folium_map(enriched: pd.DataFrame) -> folium.Map:
         disableClusteringAtZoom=12,
     ).add_to(map_object)
 
-    valid_rows = enriched.loc[enriched["_coordinate_valid"]]
+    valid_rows = enriched.loc[
+        enriched["_coordinate_valid"]
+    ]
+
     for _, row in valid_rows.iterrows():
+
         folium.Marker(
-            location=[float(row["_latitude"]), float(row["_longitude"])],
-            icon=folium.Icon(color="blue", icon="bus", prefix="fa"),
+            location=[
+                float(row["_latitude"]),
+                float(row["_longitude"])
+            ],
+            icon=folium.Icon(
+                color="blue",
+                icon="bus",
+                prefix="fa"
+            ),
             tooltip=folium.Tooltip(
                 build_commuter_tooltip(row),
                 sticky=True,
@@ -856,9 +1233,12 @@ def build_commuter_folium_map(enriched: pd.DataFrame) -> folium.Map:
             ),
         ).add_to(cluster)
 
-    folium.LayerControl(collapsed=False).add_to(map_object)
+    folium.LayerControl(
+        collapsed=False
+    ).add_to(map_object)
 
     if not valid_rows.empty:
+
         bounds = [
             [
                 float(valid_rows["_latitude"].min()),
@@ -868,23 +1248,41 @@ def build_commuter_folium_map(enriched: pd.DataFrame) -> folium.Map:
                 float(valid_rows["_latitude"].max()),
                 float(valid_rows["_longitude"].max()),
             ],
-            [LIBRARY_LAT, LIBRARY_LON],
+            [
+                LIBRARY_LAT,
+                LIBRARY_LON
+            ],
         ]
-        map_object.fit_bounds(bounds, padding=(25, 25))
+
+        map_object.fit_bounds(
+            bounds,
+            padding=(25, 25)
+        )
 
     return map_object
 
 
-def export_commuter_csv(enriched: pd.DataFrame) -> bytes:
+def export_commuter_csv(
+    enriched: pd.DataFrame
+) -> bytes:
+
     """Export source columns plus calculated routing/stop fields."""
+
     output = enriched.copy()
+
     output = output.drop(
         columns=[
-            "_latitude", "_longitude", "_coordinate_valid", "_coordinate_key"
+            "_latitude",
+            "_longitude",
+            "_coordinate_valid",
+            "_coordinate_key"
         ],
         errors="ignore",
     )
-    return output.to_csv(index=False).encode("utf-8")
+
+    return output.to_csv(
+        index=False
+    ).encode("utf-8")
 
 
 # =============================================================================
@@ -897,66 +1295,110 @@ tab_helper, tab_commuter = st.tabs([
 ])
 
 
-# -----------------------------------------------------------------------------
+# =============================================================================
 # TAB 1 — ORIGINAL CAMPUS LIVING DECISION HELPER
-# -----------------------------------------------------------------------------
+# =============================================================================
 
 with tab_helper:
+
     st.header("Nearby Places and Travel Times")
-    st.sidebar.markdown("## Input your home / potential home address")
+
+    st.sidebar.markdown(
+        "## Input your home / potential home address"
+    )
 
     with st.sidebar.form("places_search"):
+
         origin_address = st.text_input(
             "Home or potential home address",
             placeholder="Street number, street name, city, state, ZIP",
         )
+
         category = st.selectbox(
             "Where would you like to go?",
-            ["Campus", "Supermarkets", "Department stores", "Gas stations"],
+            [
+                "Campus",
+                "Supermarkets",
+                "Department stores",
+                "Gas stations"
+            ],
         )
+
         radius = st.selectbox(
             "Search radius",
             [1, 3, 5, 10, 15, 25],
             index=2,
             format_func=lambda miles: f"{miles} miles",
         )
-        search_submitted = st.form_submit_button("Find destinations")
+
+        search_submitted = st.form_submit_button(
+            "Find destinations"
+        )
 
     if search_submitted:
-        st.session_state.pop("places_search_result", None)
+
+        st.session_state.pop(
+            "places_search_result",
+            None
+        )
 
         if not origin_address.strip():
-            st.warning("Please enter your starting address.")
+
+            st.warning(
+                "Please enter your starting address."
+            )
+
         else:
+
             try:
-                with st.spinner("Finding your location and destinations..."):
+
+                with st.spinner(
+                    "Finding your location and destinations..."
+                ):
+
                     origin, matched_origin = geocode_address(
                         origin_address.strip()
                     )
 
                     if category == "Campus":
+
                         campus, _ = geocode_address(
                             "1 Harpst Street, Arcata, CA 95521"
                         )
+
                         places = [{
                             "id": "campus",
                             "name": "Cal Poly Humboldt",
                             "lat": campus["lat"],
                             "lon": campus["lon"],
                         }]
+
                     elif category == "Supermarkets":
+
                         places = find_supermarkets(
-                            origin["lat"], origin["lon"], radius
+                            origin["lat"],
+                            origin["lon"],
+                            radius
                         )
+
                     elif category == "Department stores":
+
                         places = find_department_stores(
-                            origin["lat"], origin["lon"], radius
+                            origin["lat"],
+                            origin["lon"],
+                            radius
                         )
+
                     elif category == "Gas stations":
+
                         places = find_gas_stations(
-                            origin["lat"], origin["lon"], radius
+                            origin["lat"],
+                            origin["lon"],
+                            radius
                         )
+
                     else:
+
                         raise ValueError(
                             f"Unknown destination category: {category}"
                         )
@@ -967,32 +1409,58 @@ with tab_helper:
                         "places": places,
                         "category": category,
                     }
-                    st.session_state.pop("selected_place_index", None)
+
+                    st.session_state.pop(
+                        "selected_place_index",
+                        None
+                    )
 
             except requests.RequestException as error:
-                st.error(f"The location search failed: {error}")
+
+                st.error(
+                    f"The location search failed: {error}"
+                )
+
             except (KeyError, TypeError) as error:
-                st.error(f"The location service returned unexpected data: {error}")
+
+                st.error(
+                    f"The location service returned unexpected data: {error}"
+                )
+
             except ValueError as error:
+
                 st.error(str(error))
 
-    search = st.session_state.get("places_search_result")
+    search = st.session_state.get(
+        "places_search_result"
+    )
 
     if search:
-        st.write(f"**Starting from:** {search['matched_origin']}")
+
+        st.write(
+            f"**Starting from:** {search['matched_origin']}"
+        )
+
         places = search["places"]
 
         if not places:
+
             st.info(
                 "No destinations in our saved directory are within this "
                 "radius. Try a larger search radius."
             )
+
         else:
+
             def destination_label(index: int) -> str:
+
                 place = places[index]
+
                 if search["category"] == "Campus":
                     return place["name"]
+
                 distance = place["straight_line_miles"]
+
                 return (
                     f"{place['name']} — "
                     f"{distance:.2f} miles straight-line"
@@ -1011,6 +1479,7 @@ with tab_helper:
             )
 
             if search["category"] != "Campus":
+
                 st.caption(
                     "Results come from the saved Humboldt destination "
                     "directory, ordered by straight-line distance. The "
@@ -1019,11 +1488,14 @@ with tab_helper:
                 )
 
             if st.button("Calculate travel time"):
+
                 selected_place = places[selected_index]
+
                 destination = {
                     "lat": selected_place["lat"],
                     "lon": selected_place["lon"],
                 }
+
                 costing_options = {
                     "Walking": "pedestrian",
                     "Biking": "bicycle",
@@ -1031,25 +1503,37 @@ with tab_helper:
                 }
 
                 try:
-                    with st.spinner("Calculating your route..."):
+
+                    with st.spinner(
+                        "Calculating your route..."
+                    ):
+
                         result = valhalla_route(
                             search["origin"],
                             destination,
                             costing=costing_options[travel_mode],
                         )
+
                         summary = summarize_route(result)
 
-                    st.write(f"**Destination:** {selected_place['name']}")
+                    st.write(
+                        f"**Destination:** {selected_place['name']}"
+                    )
+
                     col1, col2 = st.columns(2)
+
                     col1.metric(
                         f"Estimated {travel_mode.lower()} time",
                         f"{summary['time_minutes']:.1f} minutes",
                     )
+
                     col2.metric(
                         "Route distance",
                         f"{summary['distance_miles']:.2f} miles",
                     )
+
                     st.subheader("Your route")
+
                     show_route_map(
                         result,
                         search["origin"],
@@ -1058,16 +1542,25 @@ with tab_helper:
                     )
 
                 except requests.RequestException as error:
-                    st.error(f"The routing request failed: {error}")
+
+                    st.error(
+                        f"The routing request failed: {error}"
+                    )
+
                 except (KeyError, TypeError, ValueError) as error:
-                    st.error(f"The service did not return a usable route: {error}")
+
+                    st.error(
+                        f"The service did not return a usable route: {error}"
+                    )
 
     st.divider()
+
     st.page_link(
         "https://www.kbb.com/new-cars/total-cost-of-ownership/",
         label="Car Ownership Calculator",
         icon="🚗",
     )
+
     st.page_link(
         "https://gsp.humboldt.edu/websites/ComuterCostCalculator/",
         label="Commuter Cost Calculator",
@@ -1075,6 +1568,7 @@ with tab_helper:
     )
 
     st.write("## Do you plan to live on campus?")
+
     response = st.radio(
         "Select your answer:",
         ["Yes", "No"],
@@ -1084,16 +1578,37 @@ with tab_helper:
     )
 
     np.random.seed(42)
-    commuting_times = np.random.normal(25, 10, 100)
-    commuting_times = np.clip(commuting_times, 5, 60)
+
+    commuting_times = np.random.normal(
+        25,
+        10,
+        100
+    )
+
+    commuting_times = np.clip(
+        commuting_times,
+        5,
+        60
+    )
 
     if response == "Yes":
-        st.success("Good! You don't need to bring a car.")
-    elif response == "No":
-        st.write("### Commuting Times Analysis")
-        avg_commute = float(np.mean(commuting_times))
 
-        fig, ax = plt.subplots(figsize=(10, 6))
+        st.success(
+            "Good! You don't need to bring a car."
+        )
+
+    elif response == "No":
+
+        st.write("### Commuting Times Analysis")
+
+        avg_commute = float(
+            np.mean(commuting_times)
+        )
+
+        fig, ax = plt.subplots(
+            figsize=(10, 6)
+        )
+
         ax.hist(
             commuting_times,
             bins=20,
@@ -1101,6 +1616,7 @@ with tab_helper:
             alpha=0.7,
             color="steelblue",
         )
+
         ax.axvline(
             avg_commute,
             color="red",
@@ -1108,110 +1624,200 @@ with tab_helper:
             linewidth=2,
             label=f"Average: {avg_commute:.1f} minutes",
         )
-        ax.set_xlabel("Commuting Time (minutes)", fontsize=12)
-        ax.set_ylabel("Frequency", fontsize=12)
+
+        ax.set_xlabel(
+            "Commuting Time (minutes)",
+            fontsize=12
+        )
+
+        ax.set_ylabel(
+            "Frequency",
+            fontsize=12
+        )
+
         ax.set_title(
             "Distribution of Simulated Commuting Times",
             fontsize=14,
             fontweight="bold",
         )
+
         ax.legend()
         ax.grid(alpha=0.3)
+
         plt.tight_layout()
+
         st.pyplot(fig)
+
         plt.close(fig)
-        st.write(f"**Average commuting time:** {avg_commute:.1f} minutes")
+
+        st.write(
+            f"**Average commuting time:** {avg_commute:.1f} minutes"
+        )
+
     else:
-        st.info("Please select an answer above.")
+
+        st.info(
+            "Please select an answer above."
+        )
 
 
-# -----------------------------------------------------------------------------
+# =============================================================================
 # TAB 2 — INTEGRATED COMMUTER SURVEY MAP
-# -----------------------------------------------------------------------------
+# =============================================================================
 
 with tab_commuter:
-    st.header("Commuter Survey Accessibility Map")
+
+    st.header(
+        "Commuter Survey Accessibility Map"
+    )
+
     st.write(
         "Explore survey-origin locations. Hover over a blue bus marker to "
         "view its geocode location, Valhalla network routes, and nearest "
         "HTA transit stop."
     )
 
-    uploaded_survey = st.file_uploader(
-        "Upload commuter survey CSV (optional if the configured file exists)",
-        type=["csv"],
-        key="commuter_survey_upload",
-    )
+    # -------------------------------------------------------------------------
+    # SINGLE USER ACTION
+    # No CSV uploader.
+    # No configuration expander.
+    # No visible file paths or data configuration.
+    # -------------------------------------------------------------------------
 
-    with st.expander("Map and data configuration", expanded=False):
-        st.write(f"Configured survey CSV: `{COMMUTER_SURVEY_CSV}`")
-        st.write(f"GTFS directory: `{GTFS_LOCAL_PATH}`")
-        st.write(f"GTFS ZIP: `{GTFS_LOCAL_ZIP}`")
-        st.write(
-            f"Library map center: {LIBRARY_LAT}, {LIBRARY_LON}. "
-            "These coordinates are retained from the original commuter map; "
-            "verify the library entrance."
+    if st.button(
+        "Load and calculate commuter survey map",
+        type="primary"
+    ):
+
+        # Clear previous results so an unsuccessful reload
+        # cannot leave an outdated map visible.
+
+        st.session_state.pop(
+            "commuter_enriched_data",
+            None
         )
 
-    if st.button("Load and calculate commuter survey map", type="primary"):
         try:
-            with st.spinner("Loading commuter survey records..."):
-                survey_data = load_survey_dataframe(uploaded_survey)
 
-            valid_count = int(survey_data["_coordinate_valid"].sum())
+            # STEP 1 — LOAD SURVEY CSV
+
+            with st.spinner(
+                "Loading commuter survey records..."
+            ):
+
+                survey_data = load_survey_dataframe()
+
+            valid_count = int(
+                survey_data["_coordinate_valid"].sum()
+            )
+
             st.info(
                 f"Loaded {len(survey_data):,} survey records; "
                 f"{valid_count:,} have valid coordinates."
             )
 
             if valid_count == 0:
-                st.error("No valid latitude/longitude records were found.")
+
+                st.error(
+                    "No valid latitude/longitude records were found."
+                )
+
             else:
+
+                # STEP 2 — LOAD HTA GTFS
+
                 gtfs_status = st.empty()
+
                 try:
-                    with st.spinner("Loading HTA GTFS stop and route data..."):
+
+                    with st.spinner(
+                        "Loading HTA GTFS stop and route data..."
+                    ):
+
                         gtfs_stops = load_gtfs_stops_cached(
                             str(GTFS_LOCAL_PATH),
                             str(GTFS_LOCAL_ZIP),
                         )
+
                     gtfs_status.success(
                         f"Loaded {len(gtfs_stops):,} HTA GTFS stops."
                     )
+
                 except Exception as gtfs_error:
+
                     gtfs_stops = pd.DataFrame(
                         columns=[
-                            "stop_name", "stop_lat", "stop_lon",
+                            "stop_name",
+                            "stop_lat",
+                            "stop_lon",
                             "routes_serving_stop",
                         ]
                     )
+
                     gtfs_status.warning(
                         "HTA GTFS could not be loaded. The map and Valhalla "
                         "routes can still be generated, but nearest-stop "
-                        f"details will be unavailable. Details: {gtfs_error}"
+                        "details will be unavailable. "
+                        f"Details: {gtfs_error}"
                     )
 
-                progress = st.progress(0, text="Calculating route metrics...")
+                # STEP 3 — CALCULATE ROUTING METRICS
+
+                progress = st.progress(
+                    0,
+                    text="Calculating route metrics..."
+                )
+
                 enriched = calculate_commuter_metrics(
                     survey_data,
                     gtfs_stops,
                     progress_callback=lambda value: progress.progress(
                         min(value, 1.0),
-                        text=f"Calculating unique survey origins: {value:.0%}",
+                        text=(
+                            "Calculating unique survey origins: "
+                            f"{value:.0%}"
+                        ),
                     ),
                 )
+
                 progress.empty()
 
-                st.session_state["commuter_enriched_data"] = enriched
-                st.success("Commuter survey calculations completed.")
+                # STEP 4 — SAVE RESULTS TO SESSION STATE
+
+                st.session_state[
+                    "commuter_enriched_data"
+                ] = enriched
+
+                st.success(
+                    "Commuter survey calculations completed."
+                )
 
         except Exception as error:
-            st.error(f"Could not build the commuter survey map: {error}")
 
-    enriched_data = st.session_state.get("commuter_enriched_data")
+            st.error(
+                f"Could not build the commuter survey map: {error}"
+            )
+
+    # -------------------------------------------------------------------------
+    # DISPLAY MAP ONLY AFTER THE BUTTON HAS SUCCESSFULLY LOADED THE DATA
+    # -------------------------------------------------------------------------
+
+    enriched_data = st.session_state.get(
+        "commuter_enriched_data"
+    )
 
     if enriched_data is not None:
-        st.subheader("Interactive commuter survey map")
-        commuter_map = build_commuter_folium_map(enriched_data)
+
+        # STEP 5 — DISPLAY INTERACTIVE FOLIUM MAP
+
+        st.subheader(
+            "Interactive commuter survey map"
+        )
+
+        commuter_map = build_commuter_folium_map(
+            enriched_data
+        )
+
         st_folium(
             commuter_map,
             use_container_width=True,
@@ -1220,7 +1826,12 @@ with tab_commuter:
             key="commuter_survey_folium_map",
         )
 
-        csv_bytes = export_commuter_csv(enriched_data)
+        # STEP 6 — EXPORT ENRICHED CSV
+
+        csv_bytes = export_commuter_csv(
+            enriched_data
+        )
+
         st.download_button(
             "Download enriched commuter survey CSV",
             data=csv_bytes,
@@ -1229,19 +1840,43 @@ with tab_commuter:
             key="download_commuter_csv",
         )
 
-        # Also write local outputs for the project workflow.
+        # STEP 7 — SAVE LOCAL OUTPUTS
+
         try:
-            OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-            csv_path = OUTPUT_DIR / "commuter_survey_routing_enriched.csv"
-            html_path = OUTPUT_DIR / "commuter_survey_interactive_routing_map.html"
 
-            csv_path.write_bytes(csv_bytes)
-            commuter_map.save(str(html_path))
+            OUTPUT_DIR.mkdir(
+                parents=True,
+                exist_ok=True
+            )
 
-            st.caption(f"Enriched CSV saved locally: {csv_path}")
-            st.caption(f"Interactive Folium HTML saved locally: {html_path}")
+            csv_path = (
+                OUTPUT_DIR
+                / "commuter_survey_routing_enriched.csv"
+            )
+
+            html_path = (
+                OUTPUT_DIR
+                / "commuter_survey_interactive_routing_map.html"
+            )
+
+            csv_path.write_bytes(
+                csv_bytes
+            )
+
+            commuter_map.save(
+                str(html_path)
+            )
+
+            st.caption(
+                f"Enriched CSV saved locally: {csv_path}"
+            )
+
+            st.caption(
+                f"Interactive Folium HTML saved locally: {html_path}"
+            )
 
             html_bytes = html_path.read_bytes()
+
             st.download_button(
                 "Download standalone interactive HTML map",
                 data=html_bytes,
@@ -1249,11 +1884,15 @@ with tab_commuter:
                 mime="text/html",
                 key="download_commuter_html",
             )
+
         except OSError as error:
+
             st.warning(
                 "The map is displayed in Streamlit, but local export failed: "
                 f"{error}"
             )
+
+        # STEP 8 — MAP METHODOLOGY
 
         st.caption(
             "Tooltip contents are restricted to the three requested sections. "
