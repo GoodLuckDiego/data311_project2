@@ -72,8 +72,8 @@ REQUEST_TIMEOUT_SECONDS = 60
 
 # Keep the library coordinates from the original Folium commuter map.
 # Verify these against the library entrance before using the distances.
-LIBRARY_LAT = 40.8196
-LIBRARY_LON = -124.0617
+LIBRARY_LAT = 40.8754
+LIBRARY_LON = -124.0785
 DESTINATION_NAME = "Cal Poly Humboldt — Library"
 LIBRARY_BUFFER_METERS = 804.67  # 0.5 miles
 
