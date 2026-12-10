@@ -1,0 +1,340 @@
+stop_id,stop_code,stop_name,stop_desc,stop_lat,stop_lon,zone_id,stop_url,location_type,parent_station,stop_timezone,wheelchair_boarding,platform_code,tts_stop_name
+1273,1256,Riverwalk Dr (Fortuna Overlook),,40.577668,-124.154495,,,0,,,2,,"Riverwalk Drive, Fortuna Overlook"
+2754971,1249,Fortuna Park & Ride - NB Stop,,40.575562,-124.147992,,,0,,,1,,"Fortuna Park and Ride, Northbound Stop"
+1280,1237,School St & Ronald Ave,,40.570156,-124.134218,,,0,,,1,,"School Street and Ronald Avenue, Fortuna, Northbound Stop"
+2755036,1233,School St & Rohnerville Rd,,40.57014,-124.127082,,,0,,,1,,"School Street and Rohnerville Road, Fortuna, Northbound Stop"
+48,1229,Rohnerville Rd & Huffman Way,,40.57686413047621,-124.12910222685682,,,0,,,2,,"Rohnerville Road and Huffman Way, Fortuna, Northbound Stop"
+11,1217,Rohnerville Rd & Guliiksen Dr - NB Stop (OpenDoor),Fortuna Community Health Center,40.58113429850491,-124.13045694605786,,,0,,,1,,"Rohnerville Road and Gulliksen Drive, Fortuna, Northbound Stop, OpenDoor Clinic"
+3978,1213,Redwood Way & St Joseph Dr - NB Stop (Redwood Memorial),,40.583135685214124,-124.13599300859833,,,0,,,1,,"Redwood Way and Saint Joseph Drive, Fortuna, Northbound Stop, Providence Redwood Memorial Hospital"
+1894,1209,Redwood Way - NB Stop (Redwood Village),,40.584785944518416,-124.14459680125809,,,0,,,1,,"Redwood Way, Fortuna, Northbound Stop, Redwood Village Shops"
+1245,1205,Fortuna Blvd & Smith Ln - NB Stop,,40.592318,-124.146607,,,0,,,1,,"Fortuna Boulevard and Smith Lane, Fortuna, Northbound Stop"
+47,1201,N Fortuna Blvd (Fortuna Mobile Home Park),,40.594568705170005,-124.14658555044856,,,0,,,1,,"North Fortuna Boulevard, Fortuna, Northbound Stop, Mobile Home Park"
+1246,1197,N St & 11th St - NB Stop,,40.59892332901684,-124.15512203802871,,,0,,,1,,"N Street and 11th Street, Fortuna, Northbound Stop"
+3984,1193,Palmer Creek Rd & Palmer Blvd - NB Stop,,40.60544290898234,-124.17870509325411,,,0,,,2,,"Palmer Creek Road and Palmer Boulevard, Fortuna, Northbound Stop"
+3985,1189,Fernbridge Dr & Rte 211 - NB Stop,,40.616147,-124.201139,,,0,,,2,,"Fernbridge Drive and Route Two Eleven, Northbound Stop"
+15,1185,Fernbridge Dr & Eel River Dr - NB Stop,,40.61912616736564,-124.20716551018663,,,0,,,1,,"Fernbridge Drive and Eel River Drive, Northbound Stop"
+1249,1181,Loleta Dr & Scenic Dr - NB Stop,,40.6412972508123,-124.223416986081,,,0,,,1,,"Loleta Drive and Scenic Drive, Northbound Stop"
+1250,1176,College of the Redwoods,,40.6980697597394,-124.195865659449,,,0,,,1,,College of the Redwoods
+1900,1173,Fields Landing Offramp & Orchard Ave - NB Stop,,40.7248312902463,-124.214473215942,,,0,,,1,,Fields Landing Offramp and Orchard Avenue
+1896,1169,King Salmon Offramp & King Salmon Ave - SB Stop,,40.73563178695712,-124.21023754070092,,,0,,,1,,"King Salmon Offramp and King Salmon Avenue, Northbound Stop"
+1289,1165,S Broadway St & Humboldt Hill Rd - NB Stop (Spruce Point),,40.742034075513835,-124.19955520607785,,,0,,,1,,"South Broadway Street and Humboldt Hill Road, Northbound Stop, Spruce Point"
+1251,1161,Broadway St & McCullens Ave - NB Stop,,40.774713866744754,-124.19035043187714,,,0,,,1,,"Broadway Street and McCullens Avenue, Eureka, Northbound Stop"
+1252,1156,Bayshore Mall,,40.780443,-124.188823,,,0,,,1,,"Bayshore Mall, Eureka"
+4209812,1149,Broadway St & W Hawthorne St - NB Stop,,40.78927493,-124.17950671,,,0,,,1,,"Broadway Street and West Hawthorne Street, Northbound Stop"
+18,1145,Broadway St & W Cedar St (Cinema),Eureka Edwards Cinema,40.79531504070454,-124.17605954710791,,,0,,,1,,"Broadway Street and West Cedar Street, Eureka, Broadway Cinema"
+1275,1141,5th St & D St,,40.801481188673314,-124.16861774660968,,,0,,,1,,"5th Street and D Street, Eureka"
+1276,1137,5th St & H St,,40.802186082664576,-124.16355015765478,,,0,,,1,,"5th Street and H Sttreet, Eureka"
+1277,1133,5th St & K St,,40.802636,-124.16021630919266,,,0,,,1,,"5th Street and K Street, Eureka"
+1278,1129,5th St & O St,,40.80322857552327,-124.1559676386404,,,0,,,1,,"5th Street and O Street, Eureka"
+1279,1125,5th St & U St,,40.80377672025162,-124.15025341247726,,,0,,,1,,"5th Street and U Street, Eureka"
+1286,1105,G St & 5th St,,40.865435,-124.087036,,,0,,,1,,"G Street and 5th Street, Arcata"
+3451959,1096,Arcata Transit Center,,40.8685877043962,-124.083961590308,,,1,,,1,,Arcata Transit Center
+1290,1096A,Arcata Transit Center,,40.8685515,-124.08410299,,,0,3451959,,1,A,"Arcata Transit Center, platform A"
+31,1093,B St & 14th St - NB Stop,,40.87155250594738,-124.079045994403,,,0,,,1,,"B Street and 14th Street, Arcata, Northbound Stop"
+1262,1088,Cal Poly Humboldt (Library),,40.87709416037406,-124.08047848162073,,,0,,,1,,"Cal Poly Humboldt Library, Arcata"
+1427,1085,Giuntoli Ln & Airstream Ave (Town & Country),,40.90508181,-124.0767367,,,0,,,1,,"Giuntoli Lane and Airstream Avenue, Arcata, Town and Country"
+1264,1072,Valley West Blvd (McDonald's),,40.902639781915376,-124.08355199422651,,,0,,,1,,"Valley West Boulevard, Arcata, McDonald's"
+1462,1076,Valley East Blvd (South),,40.900301,-124.082574,,,0,,,1,,"Valley East Boulevard, Arcata, South"
+1461,1080,Valley East Blvd (Little Learner's),,40.90390735908506,-124.08104495643138,,,0,,,1,,"Valley East Boulevard, Arcata, Little Learner's Center"
+1265,1069,Central Ave & Bella Vista Rd - NB Stop,,40.9270741217725,-124.100730458959,,,0,,,2,,"Central Avenue and Bella Vista Road, McKinleyville, Northbound Stop"
+1266,1065,Central Ave & School Rd - NB Stop,,40.93491648528081,-124.10078910796929,,,0,,,1,,"Central Avenue and School Road, McKinleyville, Northbound Stop"
+1267,1061,Central Ave & Gwin Rd - NB Stop (McK Shops),,40.94336097606997,-124.10085669692421,,,0,,,1,,"Central Avenue and Gwin Road, McKinleyville, Northbound Stop, McKinleyville Shopping Center"
+1285,1057,Railroad Dr & Central Ave - NB Stop,,40.94641114263681,-124.10228147486878,,,0,,,1,,"Railroad Drive and Central Avenue, McKinleyville, Northbound Stop"
+21,1053,Railroad Dr & McKinleyville Ave - NB Stop,,40.94431984799993,-124.11040842089973,,,0,,,1,,"Railroad Drive and McKinleyville Avenue, McKinleyville, Northbound Stop"
+23,1049,McKinleyville Ave & Belnor Rd (Church of the Rock),Church of the Rock,40.947944154378405,-124.11060419389176,,,0,,,1,,"McKinleyville Avenue and Belnor Road, McKinleyville, Church of the Rock"
+1268,1045,McKinleyville Ave & Murray Rd - NB Stop (High School),,40.95447624030265,-124.11037286011887,,,0,,,1,,"McKinleyville Avenue and Murray Road, Northbound Stop, McKinleyville High School"
+25,1041,Murray Ave & Blue Bird Ln (aka Strating Ln or Little Pond St),,40.95610487784387,-124.10576058532868,,,0,,,1,,"Murray Road and Blue Bird Lane, McKinleyville"
+1269,1037,Murray Rd & Central Ave - NB Stop,,40.95618351,-124.10209146,,,0,,,1,,"Murray Road and Central Avenue, McKinleyville, Northbound Stop"
+26,1033,Central Ave & Norton Rd - NB Stop (Golf Course),McKinleyville Golf Course,40.96328194861012,-124.10070548611074,,,0,,,2,,"Central Avenue and Norton Road, McKinleyville, Northound Stop, Golf Course"
+28,1020,Airport Rd & Halfway Ave - East Side,,40.9683376743446,-124.10672742147884,,,0,,,2,,"Airport Road and Halfway Avenue, McKinleyville, East Side"
+1270,1024,Arcata/Eureka Airport,,40.970563,-124.106561,,,0,,,1,,Arcata Eureka Airport
+49,1028,Airport Rd & Halfway Ave - West Side,,40.96787398700837,-124.10654350942208,,,0,,,2,,"Airport Road and Halfway Avenue, McKinleyville, West Side"
+27,1032,Central Ave & Norton Rd - SB Stop (Golf Course),McKinleyville Golf Course,40.96328498673425,-124.10087178306966,,,0,,,2,,"Central Avenue and Norton Road, McKinleyville, Southbound Stop, Golf Course"
+3998,1036,Murray Rd & Central Ave - SB Stop,,40.95635892,-124.10191268,,,0,,,1,,"Murray Road and Central Avenue, McKinleyville, Southbound Stop"
+54,1040,Murray Ave & Little Pond St,,40.95633065,-124.10510207,,,0,,,1,,"Murray Road and Little Pond Street, McKinleyville"
+3997,1044,McKinleyville Ave & Murray Rd - SB Stop (High School),,40.9546994471469,-124.110560744289,,,0,,,1,,"McKinleyville Avenue and Murray Road, Southbound Stop, McKinleyville High School"
+24,1048,McKinleyville Ave & Adkins Rd,,40.94831691649024,-124.11074232765603,,,0,,,1,,"McKinleyville Avenue and Adkins Road, McKinleyville"
+22,1052,McKinleyville Ave & Railroad Dr - SB Stop,,40.94427236678675,-124.11071921352081,,,0,,,1,,"McKinleyville Avenue and Railroad Drive, McKinleyville, Southbound Stop"
+758958,1056,Railroad Dr & Central Ave - SB Stop,,40.946267963814954,-124.10233227916794,,,0,,,1,,"Railroad Drive and Central Avenue, McKinleyville, Southbound Stop"
+3994,1060,Central Ave & Gwin Rd - SB Stop (McK Shops),,40.94291323342041,-124.10111114847946,,,0,,,1,,"Central Avenue and Gwin Road, McKinleyville, Southbound Stop, McKinleyville Shopping Center"
+3993,1064,Central Ave & School Rd - SB Stop,,40.93459477729074,-124.1010302331352,,,0,,,1,,"Central Avenue and School Road, McKinleyville, Southbound Stop"
+3992,1068,Central Ave & Bella Vista Rd - SB Stop,,40.9268539524461,-124.101012646429,,,0,,,2,,"Central Avenue and Bella Vista Road, McKinleyville, Southbound Stop"
+798138,1084,Guintoli Ln & Boyd Rd,,40.90484703,-124.0753938,,,0,,,1,,"Giuntoli Lane and Boyd Road, Arcata"
+3991,1092,B St & 14th St - SB Stop,,40.871473395597036,-124.07921688125239,,,0,,,1,,"B Street and 14th Street, Arcata, Southbound Stop"
+1287,1104,H St & 6th St,,40.86647848153969,-124.08789796197128,,,0,,,1,,"H Street and 6th Street, Arcata"
+3,1108,Lupin Dr & Peninsula Dr - SB Stop (Minigolf),Lighthouse Market and Mini Golf,40.851791220171286,-124.16315652358625,,,0,,,1,,"Lupin Drive and Peninsula Drive, Manila, Southbound Stop, Minigolf"
+2673,1112,Peninsula Dr - SB Stop (Manila Community Center),,40.84469516780598,-124.16874199140167,,,0,,,1,,"Peninsula Drive, Southbound Stop, Manila Community Center"
+20,1116,Peninsula Dr & Tide Rd - SB Stop,Manila,40.84043311611578,-124.17055187000473,,,0,,,1,,"Peninsula Drive and Tide Road, Manila, Southbound Stop"
+2752387,1128,4th St & O St,,40.804127045810276,-124.15701197859096,,,0,,,1,,"4th Street and O Street, Eureka"
+1256,1132,4th St & L St,,40.80373021968277,-124.15989043130017,,,0,,,1,,"4th Street and L Street, Eureka"
+1255,1136,4th St & I St,,40.80334775973033,-124.16265901321411,,,0,,,1,,"4th Street and I Street, Eureka Transit Center"
+1254,1140,4th St & B St (Co-Op),,40.8021980272199,-124.170857848786,,,0,,,1,,"4th Street and B Street, Eureka, Co-Op"
+3987,1148,Broadway St & W Hawthorne St - SB Stop,,40.7886187539171,-124.18015628587914,,,0,,,1,,"Broadway Street and West Hawthorne Street, Southbound Stop"
+1366,1152,Bayshore Way (Forest Service),,40.78256226,-124.1856068,,,0,,,1,,"Bayshore Way, Eureka, Forest Service"
+3968,1160,Broadway St & McCullens Ave - SB Stop,,40.77391950830638,-124.19078053621102,,,0,,,1,,"Broadway Street and McCullens Avenue, Eureka, Southbound Stop"
+3986,1164,S Broadway St & Humboldt Hill Rd - SB Stop (Spruce Point),,40.7424021405707,-124.19956794711,,,0,,,1,,"South Broadway Street and Humboldt Hill Road, Southbound Stop, Spruce Point"
+1899,1168,S Broadway St & King Salmon Ave - NB Stop,,40.736078205984,-124.209985480208,,,0,,,1,,"South Broadway Street and King Salmon Avenue, Southbound Stop"
+1895,1172,Fields Landing Dr & Central Ave - SB Stop,,40.72399762489082,-124.21574918039131,,,0,,,1,,Fields Landing Drive and Central Avenue
+3969,1180,Loleta Dr & Scenic Dr - SB Stop,,40.64152086386119,-124.22299275214958,,,0,,,1,,"Loleta Drive and Scenic Drive, Southbound Stop"
+16,1184,Eel River Dr & Fernbridge Dr - SB Stop,,40.62001676560921,-124.20987056641212,,,0,,,2,,"Eel River Drive and Fernbridge Drive, Southbound Stop"
+1248,1188,Fernbridge Dr & Rte 211 - SB Stop,,40.61593263958651,-124.2010881607132,,,0,,,2,,"Fernbridge Drive and Route Two Eleven, Southbound Stop"
+1247,1192,Palmer Creek Rd & Palmer Blvd - SB Stop,,40.604566,-124.178388,,,0,,,2,,"Palmer Creek Road and Palmer Boulevard, Fortuna, Southbound Stop"
+3983,1196,N St & 11th St - SB Stop,,40.598806,-124.155252,,,0,,,1,,"N Street and 11th Street, Fortuna, Southbound Stop"
+17,1200,Fortuna Blvd & Main St - SB Stop (Ray's),Rays Shopping Center,40.596022724080846,-124.14696897673667,,,0,,,1,,"Fortuna Boulevard and Main Street, Fortuna, Southbound Stop, Ray's"
+3980,1204,Fortuna Blvd & Smith Ln - SB Stop,,40.59222183457482,-124.14696907853889,,,0,,,1,,"Fortuna Boulevard and Smith Lane, Fortuna, Southbound Stop"
+3979,1208,Redwood Way - SB Stop (Redwood Village),,40.5846882023026,-124.144633987141,,,0,,,1,,"Redwood Way, Fortuna, Southbound Stop, Redwood Village Shops"
+1244,1212,Redwood Way & St Joseph Dr - SB Stop (Redwood Memorial),,40.58300135177243,-124.13584223925209,,,0,,,1,,"Redwood Way and Saint Joseph Drive, Fortuna, Southbound Stop, Providence Redwood Memorial Hospital"
+12,1216,Rohnerville Rd & Guliiksen Dr - SB Stop (OpenDoor),Fortuna Community Health Center,40.58189086220699,-124.1308469592003,,,0,,,1,,"Rohnerville Road and Gulliksen Drive, Fortuna, Southbound Stop, OpenDoor Clinic"
+13,1228,Rohnerville Rd & Clifton Way,,40.57632408392829,-124.12905693221474,,,0,,,1,,"Rohnerville Road and Clifton Way, Fortuna, Soutnbound Stop"
+1243,1232,Rohnerville Rd & School St,,40.5705164904419,-124.126907637215,,,0,,,1,,"Rohnerville Road and School Street, Fortuna, Southbound Stop"
+1242,1236,School St & Rainbow Ln (Campton Heights Market),,40.57027293905012,-124.13658368613005,,,0,,,1,,"School Street and Rainbow Lane, Fortuna, Southbound Stop, Campton Heights Market"
+758927,1248,Fortuna Park & Ride - SB Stop,,40.57567252806918,-124.1481540932541,,,0,,,1,,"Fortuna Park and Ride, Southbound Stop"
+10,1252,Alamar Way (CCC),CA Conservation Corp,40.580682814988506,-124.15295386033935,,,0,,,1,,"Alamar Way, Fortuna, California Conservation Corps"
+2616118,1120,4th St & Y St (Target),,40.804744634732806,-124.14651834694982,,,0,,,1,,"4th Street and Y Street, Eureka, Target"
+2752386,1124,4th St & U St,,40.804782317866454,-124.1496746661663,,,0,,,1,,"4th Street and U Street, Eureka"
+3999,1017,Central Ave & Grange Rd - NB Stop,,40.9783381044784,-124.100569928061,,,0,,,2,,"Central Avenue and Grange Road, McKinleyville, Northbound Stop"
+1272,1013,Central Ave - NB Stop (Clam Beach Tavern),,40.98893303873597,-124.10986531282806,,,0,,,2,,"Central Avenue, Northbound Stop, Clam Beach Tavern"
+1897,1009,Westhaven Offramp & Westhaven Dr,,41.032182,-124.109789,,,0,,,2,,Westhaven Offramp and Westhaven Drive
+1281,1005,6th Ave & Spring Ln - NB Stop (Westhaven Fire Dept),,41.035870263499795,-124.11018214662529,,,0,,,2,,"6th Ave and Spring Lane, Northbound Stop, Westhaven Fire Department"
+29,1001,Main St & View Ave - Trinidad NB Stop,,41.061443872690944,-124.14093340843958,,,0,,,1,,"Main Street and View Avenue, Trinidad, Southbound Stop"
+1282,1000,Main St & View Ave - Trinidad SB Stop,,41.06145518545524,-124.14056639720647,,,0,,,1,,"Main Street and View Avenue, Trinidad, Northbound Stop"
+4001,1004,6th Ave & Spring Ln - SB Stop (Westhaven Fire Dept),,41.035744217085,-124.110029049649,,,0,,,2,,"6th Ave and Spring Lane, Southbound Stop, Westhaven Fire Department"
+1898,1008,Scenic Dr & Moonstone Beach Rd,,41.029005613752965,-124.10909529447746,,,0,,,2,,Scenic Drive and Moonstone Beach Road
+4000,1012,Central Ave - SB Stop (Clam Beach Tavern),,40.988563511124894,-124.10981449919926,,,0,,,2,,"Central Avenue, Southbound Stop, Clam Beach Tavern"
+2754970,1016,Central Ave & Grange Rd - SB Stop,,40.9783387948453,-124.100884236064,,,0,,,2,,"Central Avenue and Grange Road, McKinleyville, Southbound Stop"
+758945,1240,S Fortuna Blvd & Spring St (O'Reillys),,40.58391088180681,-124.14700794070431,,,0,,,1,,"South Fortuna Boulevard and Spring Street, Fortuna, Southbound Stop, O'reillys"
+14,1244,Fortuna Blvd & Strongs Creek Dr,Strongs Creek Shopping Center,40.579590493466725,-124.14701219280892,,,0,,,1,,"Fortuna Boulevard and Strongs Creek Drive, Fortuna"
+1284,1225,Kenwood Rd & Kenmar Rd,,40.577454340917555,-124.13614191011729,,,0,,,1,,"Kenwood Road and Kenmar Road, Fortuna, Northbound Stop"
+1288,1221,Kenwood Rd & Brandi Ln,,40.57779400748621,-124.1311852020163,,,0,,,1,,"Kenwood Road and Brandi Lane, Fortuna, Northbound Stop"
+1238,1284,Main St & Mill St (Hoby's Market),,40.48461171127397,-124.101065124012,,,0,,,1,,"Main Street and Mill Street, Scotia, Hoby's Market"
+5,1281,Wildwood Ave & Berkeley St - NB Stop (E&J Store),Rio Dell Market,40.494346987254204,-124.10255142680703,,,0,,,1,,"Wildwood Avenue and Berkeley Street, Rio Dell, Northbound Stop, EandJ Store"
+1237,1277,Wildwood Ave & Davis St - NB Stop (Rio Dell City Hall),,40.498486,-124.105943,,,0,,,1,,"Wildwood Avenue and Davis Street, Rio Dell, Northbound Stop, Rio Dell City Hall"
+7,1273,Davis St & 4th Ave - NB Stop (Tennis Courts),Rio Dell Tennis Courts,40.4991602973031,-124.10345360322114,,,0,,,1,,"Davis Street and 4th Avenue, Rio Dell, Northbound Stop, Tennis Courts"
+3973,1269,Rigby Ave & Davis St - NB Stop,,40.499437320689616,-124.09711447532133,,,0,,,1,,"Rigby Avenue and Davis Street, Rio Dell, Northbound Stop"
+3974,1265,Center St & Rigby Ave - NB Stop,,40.50210045889194,-124.09867676214525,,,0,,,1,,"Center Street and Rigby Avenue, Rio Dell, Northbound Stop"
+37,1261,Painter St & Wildwood Ave - NB Stop,,40.50270252126716,-124.10695594687164,,,0,,,2,,"Painter Street and Wildwood Avenue, Rio Dell, Northbound Stop"
+19,1117,Peninsula Dr & Taylor Ct - NB Stop,Manila,40.84191356511107,-124.16936680915967,,,0,,,2,,"Peninsula Drive and Taylor Court, Manila, Northbound Stop"
+1259,1113,Peninsula Dr - NB Stop (Manila Community Center),,40.845327,-124.16826,,,0,,,2,,"Peninsula Drive, Northbound Stop, Manila Community Center"
+4,1109,Lupin Dr & Peninsula Dr - NB Stop (Minigolf),Lighthouse Market and Mini Golf,40.85194362265699,-124.16323095798649,,,0,,,2,,"Lupin Drive and Peninsula Drive, Manila, Northbound Stop, Minigolf"
+50,1260,Painter St & Wildwood Ave - SB Stop,,40.5026313568291,-124.10667242996057,,,0,,,2,,"Painter Street and Wildwood Avenue, Rio Dell, Southbound Stop"
+1240,1264,Center St & Rigby Ave - SB Stop,,40.501923133266814,-124.09777427438395,,,0,,,1,,"Center Street and Rigby Avenue, Rio Dell, Southbound Stop"
+1239,1268,Rigby Ave & Davis St - SB Stop,,40.49934276018627,-124.09724129483844,,,0,,,1,,"Rigby Avenue and Davis Street, Rio Dell, Southbound Stop"
+8,1272,Davis St & 4th Ave - SB Stop (Tennis Courts),Rio Dell Tennis Courts,40.499280633197834,-124.10328864736672,,,0,,,1,,"Davis Street and 4th Avenue, Rio Dell, Southbound Stop, Tennis Courts"
+2674,1276,Wildwood Ave & Davis St - SB Stop (Rio Dell City Hall),,40.498366950089775,-124.10618252055248,,,0,,,1,,"Wildwood Avenue and Davis Street, Rio Dell, Southbound Stop, Rio Dell City Hall"
+6,1280,Wildwood Ave & Berkeley St - SB Stop (E&J Store),Rio Dell Market,40.49423880602494,-124.10277061205129,,,0,,,1,,"Wildwood Avenue and Berkeley Street, Rio Dell, Southbound Stop EandJ Store"
+55,2028,Eureka Transit Center,,40.80367927065399,-124.16280602422084,,,1,,,1,,Eureka Transit Center
+1415,2028B,I St & 3rd St,,40.803877101266735,-124.16295292862779,,,0,55,,1,,"I Street and 3rd Street, Eureka Transit Center"
+1329,2460,Koster St & Washington St,,40.7977358,-124.17914,,,0,,,1,,Koster Street and Washington Street
+1380,2464,Short St & W 15th St (Costco),,40.79261268,-124.1807038,,,0,,,1,,"Short Street, Eureka, Costco"
+759007,2124,W Harris St & Central Ave,,40.78047644,-124.1799152,,,0,,,1,,Harris Street and Central Avenue
+1355,2128,W Harris St & Elizabeth St,,40.7804541,-124.1772088,,,0,,,1,,Harris Street and Elizabeth Street
+1349,2132,W Harris St & Summer St,,40.78041957,-124.173435,,,0,,,1,,Harris Street and Summer Street
+1353,2136,Harris St & Lowell St,,40.78038911,-124.168092,,,0,,,1,,Harris Street and Lowell Street
+56,2000,Henderson Transfer Center,Joanns Fabrics,40.78034084510845,-124.163453942036,,,1,,,1,,Henderson Center Transfer Center
+759024,2000B,Harris St & F St,,40.7803444,-124.1633445,,,0,56,,1,B,Harris Street and F Street
+1359,2372,H St & Manzanita Ave,,40.77590446,-124.1614777,,,0,,,1,,H Street and Manzanita Avenue
+1358,2376,H St & Oak St,,40.77125905,-124.1615555,,,0,,,1,,H Street and Oak Street
+1323,2380,Campton Rd - Moose Lodge,,40.76394394,-124.1548741,,,0,,,1,,"Campton Roadd, Moose Lodge"
+1381,2384,Campton Rd & Leslie Rd,,40.76066194,-124.1543645,,,0,,,1,,Campton Roadd and Leslie Road
+1382,2388,Campton Rd & Herron Rd,,40.75867194,-124.1520377,,,0,,,1,,Campton Road and Herron Road
+1370,2392,Excelsior Rd & Campton Rd,,40.75890761,-124.1494936,,,0,,,1,,Excelsior Road and Campton Road
+1368,2396,Excelsior Rd & Holly St,,40.76392464,-124.1493528,,,0,,,1,,Excelsior Road and Holly Street
+1334,2400,Holly St & Walnut Dr,,40.764017,-124.145676,,,0,,,1,,Holly Street and Walnut Drive
+1296,2404,Walnut Dr & Cypress St,,40.76606279,-124.1429074,,,0,,,1,,Walnut Drive and Cypress Street
+1295,2408,Walnut Dr & Fern St,,40.76950398,-124.1428645,,,0,,,1,,Walnut Drive and Fern Street
+1294,2412,Walnut Dr & Redwood St,,40.771641,-124.142858,,,0,,,1,,Walnut Drive and Redwood Street
+1310,2416,Sequoia Park - Eureka,,40.7750047,-124.1444148,,,0,,,1,,"W Street, Sequoia Park, Eureka"
+1297,2420,W St & Chester St,,40.77851445,-124.1443491,,,0,,,1,,W Street and Chester Street
+1335,2424,Hodgson St & T St,,40.77887293,-124.1479325,,,0,,,1,,Hodgson Street and T Street
+1336,2428,Hodgson St & Q St,,40.77888817,-124.1511244,,,0,,,1,,Hodgson Street and Q Street
+1337,2432,Hodgson St & J St,,40.77878052,-124.1588491,,,0,,,1,,Hodgson Street and J Street
+1367,2000A,F St & Harris St,,40.7802469,-124.1634719,,,0,56,,1,A,F Street and Harris Street
+1341,2236,Henderson St & Lowell St,,40.78297251,-124.1676468,,,0,,,1,,Henderson Street and Lowell Street
+1343,2240,Henderson St & A St,,40.78298673,-124.1712235,,,0,,,1,,Henderson Street and A Street
+1384,2436,California St & Long St,,40.78525525,-124.1718766,,,0,,,1,,California Street and Long Street
+29509,2440,California St & Del Norte St - Senior Center,,40.7905323,-124.1718327,,,0,,,1,,"California Street and Del Norte Street, Senior Center"
+1388,2444,California St & 15th St,,40.79300866,-124.1717935,,,0,,,1,,California Street and 15th Street
+1383,2448,California St & Simpson St,,40.79565452,-124.171772,,,0,,,1,,California Street and Simpson Street
+1386,2452,California St & 7th St,,40.79930332,-124.1718659,,,0,,,1,,California Street and 7th Street
+1400,2456,7th St & C St,,40.7998251,-124.1685132,,,0,,,1,,7th Street and C Street
+1309,2172,Tydd St & West Ave (Silvercrest),,40.80150834,-124.1474739,,,0,,,1,,"Tydd Street and West Avenue,  Silvercrest"
+1319,2176,Myrtle Ave & Sunny Ave,,40.79795103,-124.1446388,,,0,,,1,,Myrtle Avenue and Sunny Avenue
+1322,2180,Myrtle Ave & Dean St,,40.79716117,-124.1411224,,,0,,,1,,Myrtle Avenue and Dean Street
+1315,2184,Park St & Myrtle Ave,,40.79505343284969,-124.13590193497222,,,0,,,1,,Park Street and Myrtle Avenue
+1327,2188,Park St & Terrace Way (Lafayette School),,40.79504469481561,-124.13112286447124,,,0,,,1,,"Park Street and Terrace Way, Lafayette School"
+1314,2192,Park St & Nedra Ave,,40.79505278406831,-124.1295402128342,,,0,,,1,,Park Street and Nedra Avenue
+1316,2196,Nedra Ave & 18th St,,40.7922624,-124.12944,,,0,,,1,,Nedra Avenue and 18th Street
+1411,2200,18th St & Myrtle Ave,,40.79222350310296,-124.13399509064696,,,0,,,1,,18th Street and Myrtle Avenue
+1321,2204,Myrtle Ave & Glenwood St,,40.78670121,-124.1322201,,,0,,,1,,Myrtle Avenue and Glenwood Street
+1317,2208,Myrtle Ave & Hubbard Ln (Myrtle Ave. Market),,40.7837798,-124.1296291,,,0,,,1,,"Myrtle Avenue and Hubbard Lane, Myrtletown Market"
+1320,2212,Myrtle Ave & Hall Ave,,40.78300298,-124.1261637,,,0,,,1,,Myrtle Avenue and Hall Avenue
+1356,2216,Harris St (Redwood Acres),,40.7806196,-124.1268249,,,0,,,1,,"Harris Street, Redwood Acres"
+759004,2220,Harris St & Granada St,,40.78056987,-124.1362756,,,0,,,1,,Harris Street and Granada Street
+759023,2224,Harris St & U St,,40.78047238,-124.1467255,,,0,,,1,,Harris Street and U Street
+1351,2228,Harris St & P St,,40.78046425,-124.152554,,,0,,,1,,Harris Street and P Street
+758983,2232,Harris St & K St,,40.78042262,-124.1582067,,,0,,,1,,Harris Street and K Street
+1339,2076,W Henderson St & Summer St,,40.7830771,-124.1739593,,,0,,,1,,Henderson Street and Summer Street
+1340,2080,W Henderson St & Spring St,,40.78308827,-124.1776165,,,0,,,1,,Henderson Street and Spring Street
+1342,2244,Henderson St & Central Ave,,40.7822434,-124.1803899,,,0,,,1,,Henderson Street and Central Avenue
+1354,2140,Harris St & K St,,40.78028755,-124.1580525,,,0,,,1,,Harris Street and K Street
+1350,2144,Harris St & Q St,,40.78036067,-124.1511029,,,0,,,1,,Harris Street and Q Street
+1348,2148,Harris St & U St,,40.78033224,-124.1467068,,,0,,,1,,Harris Street and U Street
+1345,2152,Harrison St & Harris St,,40.78146351,-124.1395694,,,0,,,1,,Harrison Street and Harris Street
+1307,2156,Dolbeer St & St Joseph Ln (Hospital),,40.78373277,-124.1415104,,,0,,,1,,"Dolbeer Street and Saint Joseph Lane, Providence Saint Joseph Hospital"
+758969,2160,Buhne St & Harrison Ave,,40.786228,-124.1395425,,,0,,,1,,Buhne Street and Harrison Avenue
+758984,2164,General Hospital Campus - East Side,,40.78852893,-124.1395453,,,0,,,1,,"Harrison Avenue, Providence General Hospital Campus, East Side"
+1346,2168,Harrison Ave & 18th St,,40.79216594,-124.139505,,,0,,,1,,Harrison Avenue and 18th Street
+1404,2040,6th St & G St,,40.80127282,-124.1649927,,,0,,,1,,6th Street and G Street
+1403,2044,6th St & C St,,40.80067385241203,-124.16931710001735,,,0,,,1,,"6th Street and C Street, Eureka Mall"
+1305,2048,Summer St & W 7th St,,40.79934494,-124.1736978,,,0,,,1,,Summer Street and 7th Street
+1304,2052,Summer St & W Clark St,,40.79627993,-124.1740867,,,0,,,1,,Summer Street and Clark Street
+1306,2056,Summer St & W 15th St,,40.792985,-124.174131,,,0,,,1,,Summer Street and 15th Street
+1303,2060,Summer St & W Wabash Ave,,40.7913293,-124.1741323,,,0,,,1,,Summer Street and Wabash Street
+2607,2064,W Del Norte St & California St,,40.79057287,-124.1720536,,,0,,,1,,Del Norte Street and California Street
+1387,2068,California St & Buhne St,,40.78632449,-124.1720134,,,0,,,1,,California Street and Buhne Street
+1385,2072,California St & W Dollison St,,40.78425707,-124.1720268,,,0,,,1,,California Street and West Dollison Street
+29440,2084,Central Ave (Veterans Clinic),,40.78120049,-124.1804677,,,0,,,1,,"Central Avenue, Eureka, Veteran's Clinic"
+29438,2088,Utah St & South Ave,,40.777499,-124.180263,,,0,,,1,,Utah Street and South Avenue
+29439,2092,Utah St & Allard Ave,,40.773394,-124.180122,,,0,,,1,,Utah Street and Allard Avenue
+1326,2096,Little Fairfield St & Allard Ave,,40.7729409,-124.1820448,,,0,,,1,,Little Fairfield Street and Allard Avenue
+1325,2100,Little Fairfield St & Sydni Ct,,40.76967462,-124.1820838,,,0,,,1,,Little Fairfield Street and Sea Avenue
+1396,2104,Bingen Ave & Lewis Ave,,40.7669038,-124.1809371,,,0,,,2,,Bingen Avenue and Lewis Avenue
+1398,2108,Alpha St & Myers Ave,,40.76546757,-124.1780403,,,0,,,1,,Alpha Street and Myers Avenue
+1371,2112,Eureka St & Leonard Dr,,40.7609423,-124.1795236,,,0,,,2,,Eureka Street and Leonard Drive
+1298,2116,Vance Ave & Herrick Ave,,40.75806344,-124.1811356,,,0,,,1,,Vance Avenue and Herrick Avenue
+1338,2120,Herrick Ave & Elk River Rd,,40.75812338,-124.187361,,,0,,,2,,Herrick Avenue and Elk River Road
+1373,2004,E St & Dollison St,,40.78421645,-124.1645434,,,0,,,1,,E Street and Dollison Street
+1372,2008,E St & Huntoon St,,40.78683322,-124.1645274,,,0,,,1,,E Street and Huntoon Street
+1374,2012,E St & Del Norte St,,40.790366,-124.164494,,,0,,,1,,E Street and Del Norte Street
+1377,2016,E St & 15th St,,40.79378029,-124.1650343,,,0,,,1,,E Street and 15th Street
+1375,2020,E St & 12th St,,40.79630226,-124.1656297,,,0,,,1,,E Street and 12th Street
+1376,2024,E St & 9th St,,40.7986373,-124.1662332,,,0,,,1,,E Street and 9th Street
+64,,I St & 4th St,,40.80359199262603,-124.16288862913132,,,0,,,1,,"I street and fourth street, Eureka Transit Center"
+1416,2320,2nd St & L St,,40.8051588,-124.1599032,,,0,,,1,,2nd Street and L Street
+1406,2324,3rd St & T St,,40.80551,-124.151356,,,0,,,1,,3rd Street and T Street
+1405,2328,3rd St & V St,,40.8054634,-124.1491583,,,0,,,1,,3rd Street and V Street
+1409,2332,2nd St & Y St (Target),,40.80615773,-124.1459343,,,0,,,1,,"2nd Street and Y Street, Target"
+1410,2336,2nd St & V St,,40.80640745,-124.1490081,,,0,,,1,,2nd Street and V Steet
+758985,2340,Harrison Ave & 18th St,,40.79210502,-124.1396847,,,0,,,1,,Harrison Avenue and 18th Street
+1365,2344,General Hospital Campus - West Side,,40.78776637,-124.1397156,,,0,,,1,,"Harrison Avenue, Providence General Hospital Campus, West Side"
+1394,2348,Buhne St & Harrison Ave,,40.7860284614422,-124.1399907865429,,,0,,,1,,Buhne Street and Harrison Avenue
+1391,2352,Buhne St & S St,,40.78615898,-124.1495553,,,0,,,1,,Buhne Street and S Street
+1392,2356,Buhne St & N St,,40.78618538,-124.1548124,,,0,,,1,,Buhne Street and N Street
+1393,2360,Buhne St & J St,,40.7861996,-124.1588035,,,0,,,1,,Buhne Street and J Street
+1395,2364,Buhne St & F St,,40.78622397,-124.1633633,,,0,,,1,,Buhne Street and F Street
+759033,2368,E St & Dollison St,,40.7839788368237,-124.16473926441803,,,0,,,1,,E Street and Dollison Street
+1330,2248,I St & Huntoon St,,40.78718252,-124.1600078,,,0,,,1,,I Street and Huntoon Street
+1331,2252,I St & Del Norte St,,40.790654,-124.159977,,,0,,,1,,I Street and Del Norte Street
+1332,2256,I St & 15th St,,40.79444024,-124.1606838,,,0,,,1,,I Street and 15th Street
+1333,2260,I St & 12th St,,40.79683223,-124.1612524,,,0,,,1,,I Street and 12th Street
+1361,2264,H St & 9th St,,40.798812,-124.163125,,,0,,,1,,H Street and 9th Street
+1364,2268,H St & 12th St,,40.79666166,-124.1626015,,,0,,,1,,H Street and 12th Street
+1363,2272,H St & 15th St,,40.79419149,-124.1619954,,,0,,,1,,H Street and 15th Street
+1362,2276,H St & Del Norte St,,40.79035051,-124.1613516,,,0,,,1,,H Street and Del Norte Street
+1360,2280,H St & Huntoon St,,40.78685759,-124.1613811,,,0,,,1,,H Street and Huntoon Street
+1357,2284,H St & Russ St,,40.78190118,-124.1614267,,,0,,,1,,H Street and Russ Street
+2322273,2288,S St & Wood St,,40.7811014,-124.1490676,,,0,,,1,,S Street and Wood Street
+1313,2292,S St & Carson St,,40.78415248,-124.1490322,,,0,,,1,,S Street and Carson Street
+1291,2296,S St & Trinity St (Zane Middle School),,40.78903662,-124.1489866,,,0,,,1,,"S Street and Trinity Street, Zane Middle School"
+1292,2300,West Ave & 17th St,,40.7939265,-124.148076,,,0,,,1,,West Avenue and 17th Street
+1293,2304,West Ave & 13th St,,40.79775712,-124.1480559,,,0,,,1,,West Avenue and 13th Street
+1390,2308,Myrtle Ave & West Ave (Burre Center),,40.80032665,-124.1492254,,,0,,,1,,"Myrtle Avenue and West Avenue, Burrai Center"
+1401,2312,6th St & O St,,40.80247885,-124.1563037,,,0,,,1,,6th Street and O Street
+1402,2316,6th St & J St,,40.80182000184021,-124.16109681436386,,,0,,,1,,6th Street and J Street
+3451961,1096C,Arcata Transit Center,,40.8685767700786,-124.083772212778,,,0,3451959,,1,C,"Arcata Transit Center, platform C"
+34,3000,G St  & 10th St,,40.86978032117707,-124.08535249732144,,,0,,,1,,"G Street and 10th Street, Arcata"
+1431,3004,G St & 13th St,,40.87211190075217,-124.08446788706779,,,0,,,1,,G Street and 13th Street
+2511,3008,G St & 16th St (Arcata High),,40.87415614,-124.0836886,,,0,,,1,,16th Street and G Street
+1433,3012,G St & 18th St,,40.87603044,-124.0831284,,,0,,,1,,G Street and 18th Street
+2507,3016,LK Wood Blvd & California Ave,,40.88347234358577,-124.08009526564139,,,0,,,1,,L K Wood Boulevard and California Avenue
+2508,3020,LK Wood Blvd & Ridge Rd,,40.88571800665425,-124.07919946073055,,,0,,,1,,L K Wood Boulevard and Ridge Road
+2509,3024,LK Wood Blvd & Diamond Dr,,40.8880436648392,-124.079057999686,,,0,,,1,,L K Wood Boulevard and Diamond Drive
+1444,3028,LK Wood Blvd & Redwood Ave,,40.8893409953824,-124.079130263393,,,0,,,1,,L K Wood Boulevard and Redwood Avenue
+2510,3032,Camp Curtis,,40.891204,-124.079668,,,0,,,1,,"L K Wood Boulevard, Camp Curtis"
+35,3036,Sunset Ave - N Side (Skate Park),,40.87928741290445,-124.08434836552945,,,0,,,1,,"Sunset Avenue Skate Park, North Side"
+1455,3040,Foster Ave & Alliance Rd - N Side,,40.879342488629376,-124.09120671279335,,,0,,,1,,Alliance Road and Foster Avenue
+1463,3044,Alliance Rd & Stromberg Ave - E Side,,40.88429459,-124.0901041,,,0,,,1,,"Alliance Road and Stromberg Avenue, East Side"
+1422,3048,Alliance Rd & Hilfiker Dr,,40.88613761,-124.0889548,,,0,,,1,,Alliance Road and Hilfiker Drive
+1423,3052,Spear Ave & Alliance Rd - NW Corner,,40.89031868341699,-124.08771820537882,,,0,,,1,,"Spear Avenue and Alliance Road, North West Corner"
+798137,3056,Janes Rd & Edith Dr - E Side (Hospital),,40.8965622,-124.0929925,,,0,,,1,,"Janes Road and Edith Drive, East Side, Mad River Hospital"
+1445,3060,Janes Rd & Palomino Ln (Lazy J),,40.90050343080064,-124.09142210185242,,,0,,,1,,"Janes Road and Palomino Lane, Lazy J"
+5484,3064,West End Rd & Alder Grove Rd (Mill Yard),,40.900975866069174,-124.07447865524901,,,0,,,1,,"West End Road and Alder Grove Road, Mill Yard"
+798139,3068,West End Rd & Aloha Dr,,40.889841122853284,-124.08205733273219,,,0,,,1,,West End Road and Aloha Drive
+2515,3053,Spear Ave & Alliance Rd - NE Corner,,40.89017937,-124.0872708,,,0,,,1,,"Spear Avenue and Alliance Road, North East Corner"
+2514,3049,Alliance Rd & 27th St,,40.88641612168065,-124.08901038150297,,,0,,,1,,Alliance Road and 27th Street
+2517,3045,Alliance Rd & Stromberg Ave - W Side,,40.88437057221224,-124.09028133130994,,,0,,,1,,"Alliance Road and Stromberg Avenue, West Side"
+2616,3041,Foster Ave & Alliance Rd - S Side,,40.87919776592615,-124.09117714110451,,,0,,,1,,Foster Avenue and Alliance Road
+36,3037,Sunset Ave - S Side (Skate Park),,40.87922282908703,-124.08447464369341,,,0,,,1,,"Sunset Avenue Skate Park, South Side"
+1438,3013,H St & 18th St,,40.87601241,-124.0842653,,,0,,,1,,H Street and 18th Street
+1274,3009,H St & 16th St (Arcata High),,40.87445820830351,-124.08487907609215,,,0,,,1,,"H Street and 16th Street, Arcata High School"
+1436,3005,H St & 14th St,,40.87295172088628,-124.08545258343239,,,0,,,1,,H Street and 14th Street
+770054,3001,H St & 10th St (Minor Theatre),,40.86993925,-124.0865509,,,0,,,1,,"H Street and 10th Street, Minor Theater"
+1440,3072,H St & 9th St (Arcata Plaza),,40.86887114,-124.0869422,,,0,,,1,,"H Street and 9th Street, Arcata Plaza"
+1460,3076,F St & 6th St (Uniontown Shops),,40.86576008461545,-124.08573946627045,,,0,,,1,,"F Street and 6th Street, Arcata Uniontown Shops"
+1424,3080,F St & 8th St (Arcata City Hall),,40.867552811979216,-124.0850615343586,,,0,,,1,,"F Street and 8th Street, Arcata City Hall"
+3451962,1096D,Arcata Transit Center,,40.8685759616029,-124.083689880144,,,0,3451959,,1,D,"Arcata Transit Center, platform D"
+2612,3132,11th St & H St,,40.870732,-124.086463,,,0,,,1,,11th Street and H Street
+2613,3129,11th St & K St - NW Corner,,40.871451,-124.08954,,,0,,,1,,"11th Street and K Street, North West Corner"
+1419,3136,11th St & Q St - NW Corner,,40.8727991402488,-124.095864282965,,,0,,,1,,"11th Street and Q Street, North West Corner"
+1434,3112,Janes Rd & 11th St (Market),,40.874094309662624,-124.10110137913323,,,0,,,1,,"Janes Road and 11th Street, Market"
+1464,3116,Zehndner Ave & S St,,40.8757679,-124.0993311,,,0,,,1,,Zehndner Avenue and S Street
+1465,3120,Q St & Zehndner Ave,,40.87531027210392,-124.094989130765,,,0,,,1,,Q Street and Zehndner Avenue
+2614,3124,11th St & Q St - SE Corner,,40.87257033508717,-124.09544500061169,,,0,,,1,,"11th Street and Q Street, South East Corner"
+798151,3128,11th St & K St - SE Corner,,40.871219410690834,-124.08922626319466,,,0,,,1,,"11th Street and K Street, South East Corner"
+5478,3092,Union St & 7th St,,40.86565942,-124.0780449,,,0,,,1,,Union Street and 7th Street
+1425,3096,Union St & Dr M L King Jr Pkwy (Apts),,40.86315936,-124.0771557,,,0,,,1,,"Union Street, Parkway Apartments"
+2513,3100,Buttermilk Ln & Bayside Rd,,40.857362,-124.071412,,,0,,,1,,Buttermilk Lane and Bayside Road
+5474,3145,Chester Ave & Beverly Dr,,40.85841558,-124.0685821,,,0,,,1,,Chester Avenue and Beverly Drive
+1428,3104,Crescent Way & Old Arcata Blvd,,40.85922246,-124.0732018,,,0,,,1,,Crescent Way and Old Arcata Boulevard
+1429,3097,Union St & Dr M L King Jr Pkwy (School),,40.86363707,-124.0770176,,,0,,,1,,"Union Street, Charter School"
+2505,3149,14th St & Union St,,40.8713562487346,-124.077288719452,,,0,,,1,,14th Street and Union Street
+2506,3153,14th St & B St - North Side,,40.87176376011354,-124.0792782828207,,,0,,,1,,"14th Street and B Street, North Side"
+1426,3141,Arcata Community Center,,40.864721,-124.080233,,,0,,,1,,Arcata Community Center
+798106,3108,V St & Ariel Way,,40.87052486,-124.1057958,,,0,,,1,,V Street and Ariel Way
+32,3084,St Louis Rd & West End Rd,,40.88899887350587,-124.08155663010669,,,0,,,1,,Saint Louis Road and West End Road
+33,3088,West End Rd & Alder Grove Rd - E Side (Renner),,40.90189156161036,-124.07347099512013,,,0,,,2,,"West End Road and Alder Grove Road, Renner"
+1446,3061,Janes Rd & Palomino Ln (Gardens),,40.90122923639261,-124.09144318588564,,,0,,,1,,"Janes Road, Mad River Gardens"
+1443,3057,Janes Rd & Edith Dr - W Side (Hospital),,40.896436593908874,-124.09326474613636,,,0,,,1,,"Janes Road and Edith Drive, West Side, Mad River Hospital"
+9820,3054,Spear Ave & Alliance Rd - SW Corner,,40.890219884733604,-124.08790905171753,,,0,,,1,,"Spear Avenue and Alliance Road, South West Corner"
+58,3082,St Louis Rd (HHM Student Housing),,40.885128719641564,-124.08201455033628,,,0,,,1,,Heenod Huh Moo-leek Student Housing
+10065,4044,Redwood Dr & Maple Ln - Garberville SB Stop,,40.09997458,-123.79516572,,,0,,,1,,"Redwood Drive and Maple Lane, Garberville, Southbound Stop"
+42,6000,Hwy 101 - Leggett (Peg House),,39.87831895139375,-123.72774857324544,,,0,,,1,,"Highway One Oh One, Leggett, Peg House"
+41,6004,Hwy 101 & Ramsey Rd - Laytonville SB Stop (Bank),,39.68663958584966,-123.4820590138827,,,0,,,1,,"Highway One Oh One and Ramsey Road, Southbound Stop, Laytonville Bank"
+43,6008,Across from Willits Post Office - SB Stop,,39.4092836,-123.353866,,,0,,,1,,"South Main Street, Willits, Southbound Stop, Post Office"
+39,6012,Pear Tree Center - SB Stop (JC Penny),,39.15405141326264,-123.19884215396729,,,0,,,1,,"Pear Tree Center, Ukiah, Southbound Stop, JC Penny"
+46,6013,Pear Tree Center - NB Stop (Ross),,39.1533019,-123.1992468,,,0,,,1,,"Pear Tree Center, Ukiah, Northbound Stop, Ross"
+44,6009,Willits Post Office - NB Stop,,39.4091561,-123.3535029,,,0,,,1,,"South Main Street, Willits, Northbound Stop, Post Office"
+40,6005,Hwy 101 & Ramsey Rd - Laytonville NB Stop (Inn),,39.68558946173635,-123.48011761420828,,,0,,,1,,"Highway One Oh One and Ramsey Road, Northbound Stop, Laytonville Inn"
+10079,4045,Redwood Dr & Melville Rd - Garberville NB Stop,,40.0973742373948,-123.794953288169,,,0,,,1,,"Redwood Drive and Melville Road, Garberville"
+29511,4048,Benbow KOA,,40.067616296902735,-123.78764120992383,,,0,,,1,,"Benbow Drive, Benbow KOA"
+29514,4041,Redwood Dr & Conger St (Humboldt House Inn),,40.101887,-123.794742,,,0,,,1,,"Redwood Drive and Conger Street, Garberville, Humboldt House Inn"
+60,,Redwood Dr & Evergreen Rd - NB (Meadows BP),,40.116831337682044,-123.80058807170002,,,0,,,1,,"Redwood Drive and Evergreen Road, Northbound Stop,  Meadows Business Park"
+62,,Redwood Dr & West Coast Rd - NB,,40.115557127930145,-123.81461471422959,,,0,,,1,,"Redwood Drive and West Coast Road, Northbound Stop"
+9880,4037,Redwood Dr & Briceland Rd - Redway NB Stop,,40.12088167,-123.82369576,,,0,,,2,,"Redwood Drive and Briceland Road, Redway, Northbound Stop"
+59,,Redwood Dr & Dean Creek Rd - NB Stop (Resort),,40.140983574156216,-123.80951664976803,,,0,,,1,,Dean Creek Resort
+10073,4029,Ave of Giants - NB Stop (Phillipsville Fire Department),,40.21164349,-123.78668782,,,0,,,1,,"Avenue of the Giants, Northbound Stop, Phillipsville Fire Department"
+29513,4025,Ave of Giants & Maple Hills Rd - NB Stop,,40.219136,-123.812029,,,0,,,2,,"Avenue of the Giants and Maple Hills Road, Miranda, Northbound Stop"
+10075,4021,Ave of Giants & School Rd - Miranda NB Stop (Sips Coffee),,40.2364096,-123.8242543,,,0,,,1,,"Avenue of the Giants and School Road, Miranda, Northbound Stop"
+10017,4016,Myers Flat,,40.26610163,-123.8708116,,,0,,,1,,"Avenue of the Giants, Myers Flat"
+9879,4013,Weott Off Ramp - NB Stop,,40.32129263,-123.9208702,,,0,,,1,,"Weott Off Ramp, Northbound Stop"
+802640,4005,Redcrest Off Ramp - NB Stop,,40.39785631,-123.9473724,,,0,,,2,,"Redcrest Off Ramp, Northbound Stop"
+12500,4001,Davis St Off Ramp,,40.4990341,-124.0979522,,,0,,,2,,"Davis Street Off Ramp, Rio Dell, Northbound Stop"
+12501,4000,Davis St Off Ramp,,40.49945017,-124.1004092,,,0,,,2,,"Davis Street Off Ramp, Rio Dell, Southbound Stop"
+802641,4004,Redcrest Off Ramp - SB Stop,,40.39730888,-123.9484024,,,0,,,2,,"Redcrest Off Ramp, Southbound Stop"
+10018,4012,Weott Off Ramp - SB Stop,,40.32169332,-123.9218962,,,0,,,1,,"Weott Off Ramp, Southbound Stop"
+780763,4020,Ave of Giants & School Rd - Miranda SB Stop,,40.23658315,-123.8245068,,,0,,,1,,"Avenue of the Giants and School Road, Miranda, Southbound Stop"
+780764,4024,Ave of Giants & Maple Hills Rd - SB Stop,,40.21902491,-123.8119051,,,0,,,2,,"Avenue of the Giants and Maple Hills Road, Miranda, Southbound Stop"
+10072,4028,Ave of Giants - SB Stop (Phillipsville Post Office),,40.20872584,-123.78626896,,,0,,,1,,"Avenue of the Giants, Southbound Stop, Phillipsville Post Office"
+802579,4032,Redwood Dr & Dean Creek Rd - SB Stop (Resort),,40.140852,-123.810162,,,0,,,2,,Dean Creek Resort
+780706,4036,Redwood Dr & Briceland Rd - Redway SB Stop,,40.12058735,-123.8236045,,,0,,,1,,"Redwood Drive and Briceland Road, Redway, Southbound Stop"
+63,,Redwood Dr & West Coast Rd - SB,,40.115371493180994,-123.81451144918252,,,0,,,1,,"Redwood Drive and West Coast Road, Southbound Stop"
+61,,Redwood Dr & Evergreen Rd - SB (Meadows BP),,40.11670621610767,-123.800313145276,,,0,,,1,,"Redwood Drive and Evergreen Road, Southbound Stop, Meadows Business Park"
+1283,5000,Hwy 96 & Hwy 299 - Willow Creek,,40.939714,-123.631606,,,0,,,1,,"Highway Ninety Six and Highway Two Ninety Nine, Willow Creek"
+2506234,5004,Greenwood Ave (Blue Lake City Hall),,40.88259093531884,-123.99167372383185,,,0,,,1,,"Greenwood Avenue, Blue Lake City Hall"
+38,5008,Chartin Rd & Chartin Rd (Casino),Blue Lake Casino and Resort,40.88443366849733,-123.99723379126101,,,0,,,1,,"Chartin Road, Blue Lake Casino"
+3451960,1096B,Arcata Transit Center,,40.86852149,-124.08394797,,,0,3451959,,1,B,"Arcata Transit Center, platform B"
+1318,2472,Myrtle Ave & Park St (Myrtletown Shops),,40.79427898,-124.13606452,,,0,,,1,,"Myrtle Avenue and Park Street, Myrtletown Shops"
+2322272,2476,Myrtle Ave & 18th St,,40.7919184069752,-124.134458457912,,,0,,,1,,Myrtle Avenue and 18th Street
+1347,2480,Harrison St & Erie St,,40.78448148,-124.139564,,,0,,,1,,Harrison Street and Erie Street
+2750735,2468,I St & 8th St,,40.80007821053446,-124.16205763165785,,,0,,,1,,I Street and 8th Street
+9,1224,Kenwood Rd & Kenmar Rd - SB Stop,,40.57756926569013,-124.13666737264808,,,0,,,1,,"Kenwood Road and Kenmar Road, Fortuna, Southbound Stop"
