@@ -1,4 +1,0 @@
-url,trip_updates,vehicle_positions,service_alerts,authentication_type,authentication_info_url,api_key_parameter_name
-http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/humboldtcounty-ca-us/service_alerts.proto,False,False,True,0,,
-https://api.goswift.ly/real-time/redwood/gtfs-rt-trip-updates?apiKey=TU_VP_API_KEY,True,False,False,2,https://goswift.ly/realtime-api-key,AUTHORIZATION
-https://api.goswift.ly/real-time/redwood/gtfs-rt-vehicle-positions?apiKey=TU_VP_API_KEY,False,True,False,2,https://goswift.ly/realtime-api-key,AUTHORIZATION
