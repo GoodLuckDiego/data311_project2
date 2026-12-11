@@ -45,7 +45,7 @@ LIBRARY_BUFFER_METERS = 804.67
 PROJECT_DIR = Path(__file__).resolve().parent
 
 COMMUTER_SURVEY_CSV = (
-    PROJECT_DIR / "data" / "Latitude and Longitude Transit.csv"
+    PROJECT_DIR / "data_copy" / "Latitude and Longitude Transit.csv"
 )
 
 OUTPUT_DIR = (
@@ -57,8 +57,8 @@ OUTPUT_DIR = (
     / "processed"
 )
 
-GTFS_LOCAL_PATH = PROJECT_DIR / "data" / "raw" / "hta_gtfs"
-GTFS_LOCAL_ZIP = PROJECT_DIR / "data" / "raw" / "hta_gtfs.zip"
+GTFS_LOCAL_PATH = PROJECT_DIR / "data_copy" / "raw" / "hta_gtfs"
+GTFS_LOCAL_ZIP = PROJECT_DIR / "data_copy" / "raw" / "hta_gtfs.zip"
 
 HTA_GTFS_URLS = [
     "https://hta.optibus.co/public_api/v1/feeds/gtfs",
