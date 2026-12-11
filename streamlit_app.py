@@ -156,7 +156,7 @@ def find_supermarkets(lat, lon, radius_miles):
 
 
 st.title("Nearby Places and Travel Times")
-st.sidebar.markdown("## Input your home/ permanet address")
+st.sidebar.markdown("## Input your home/ permanent address")
 
 with st.sidebar.form("places_search"):
     origin_address = st.text_input(
