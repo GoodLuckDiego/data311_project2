@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4fdfc3d19d77a95b6096859dc8c8830c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 225px;
+    background-color: white;
+    border: 2px solid #555;
+    border-radius: 7px;
+    z-index: 9999;
+    padding: 12px;
+    font-family: Arial;
+    font-size: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+">
+
+    <h4 style="margin-top:0;">
+        Population Map Legend
+    </h4>
+
+    <b>Marker Shape = Role</b>
+
+    <div style="margin-top:8px;">
+        <span style="
+            display:inline-block;
+            width:12px;
+            height:12px;
+            border-radius:50%;
+            background:#777;
+            margin-right:8px;
+        "></span>
+        Student
+    </div>
+
+    <div style="margin-top:6px;">
+        <span style="
+            display:inline-block;
+            width:12px;
+            height:12px;
+            background:#777;
+            margin-right:8px;
+        "></span>
+        Staff/Admin
+    </div>
+
+    <div style="margin-top:6px;">
+        <span style="
+            display:inline-block;
+            width:0;
+            height:0;
+            border-left:7px solid transparent;
+            border-right:7px solid transparent;
+            border-bottom:13px solid #777;
+            margin-right:8px;
+        "></span>
+        Faculty
+    </div>
+
+    <hr>
+
+    <b>Marker Color = Permanent Region</b>
+
+    <div style="margin-top:8px;">
+        <span style="color:#2E8B57;">●</span>
+        NorCal
+    </div>
+
+    <div>
+        <span style="color:#2878B5;">●</span>
+        San Diego
+    </div>
+
+    <div>
+        <span style="color:#D62728;">●</span>
+        Los Angeles
+    </div>
+
+    <div>
+        <span style="color:#8A2BE2;">●</span>
+        Out of State
+    </div>
+
+    <div>
+        <span style="color:#F28E2B;">●</span>
+        Bay Area
+    </div>
+
+    <hr>
+
+    <b>Marker Size = Population Count</b>
+
+    <div style="font-size:11px; color:#555;">
+        Larger markers represent more records.
+    </div>
+
+</div>
+    
+            <div class="folium-map" id="map_4fdfc3d19d77a95b6096859dc8c8830c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4fdfc3d19d77a95b6096859dc8c8830c = L.map(
+                "map_4fdfc3d19d77a95b6096859dc8c8830c",
+                {
+                    center: [40.8, -124.1],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_4fdfc3d19d77a95b6096859dc8c8830c);
+
+            
+
+        
+    
+            var tile_layer_a1747285568c1672475763752a0f92b7 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a1747285568c1672475763752a0f92b7.addTo(map_4fdfc3d19d77a95b6096859dc8c8830c);
+        
+    
+            var marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c = L.markerClusterGroup(
+                {
+  "maxClusterRadius": 35,
+  "spiderfyOnMaxZoom": true,
+  "showCoverageOnHover": false,
+  "zoomToBoundsOnClick": true,
+}
+            );
+        
+    
+            var marker_017d351870734a40ee250777ca7bf934 = L.marker(
+                [40.8758639, -124.0842829],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_d5eb8877793fad6789047f081d9617eb = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:35.11940260423138px;height:35.11940260423138px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        clip-path:polygon(50% 0%, 0% 100%, 100% 100%);border:none;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_ceaac04d965fc7a045179a4a172c8b70 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_36202ae6d006bbc30fccca59f6f708bb = $(`<div id="html_36202ae6d006bbc30fccca59f6f708bb" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Arcata<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95521<br>          <hr>          <b>Role:</b> Faculty<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             151         </span>      </div>     </div>`)[0];
+                popup_ceaac04d965fc7a045179a4a172c8b70.setContent(html_36202ae6d006bbc30fccca59f6f708bb);
+            
+        
+
+        marker_017d351870734a40ee250777ca7bf934.bindPopup(popup_ceaac04d965fc7a045179a4a172c8b70)
+        ;
+
+        
+    
+    
+            marker_017d351870734a40ee250777ca7bf934.bindTooltip(
+                `<div>
+                     Faculty | Unknown | Population: 151
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_017d351870734a40ee250777ca7bf934.setIcon(div_icon_d5eb8877793fad6789047f081d9617eb);
+            
+    
+            var marker_f58edca8dd916c7dff4c80cfd8affd8b = L.marker(
+                [40.8758639, -124.0842829],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_fecc6cb7a286389b117bfa284c8e1b1e = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:34.98606136882057px;height:34.98606136882057px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:2px;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_7d78e16d738e37ef87d70d2c93c05c53 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ec464843b6583e4817d9a6a727b10a0c = $(`<div id="html_ec464843b6583e4817d9a6a727b10a0c" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Arcata<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95521<br>          <hr>          <b>Role:</b> Staff/Admin<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             147         </span>      </div>     </div>`)[0];
+                popup_7d78e16d738e37ef87d70d2c93c05c53.setContent(html_ec464843b6583e4817d9a6a727b10a0c);
+            
+        
+
+        marker_f58edca8dd916c7dff4c80cfd8affd8b.bindPopup(popup_7d78e16d738e37ef87d70d2c93c05c53)
+        ;
+
+        
+    
+    
+            marker_f58edca8dd916c7dff4c80cfd8affd8b.bindTooltip(
+                `<div>
+                     Staff/Admin | Unknown | Population: 147
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f58edca8dd916c7dff4c80cfd8affd8b.setIcon(div_icon_fecc6cb7a286389b117bfa284c8e1b1e);
+            
+    
+            var marker_c86d895eb36cf3d143ea32601396923f = L.marker(
+                [40.8758639, -124.0842829],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_2e6207705b502689d9226e2c8d4d7814 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#F28E2B;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_e68617c55f4959d90f1325f7d7187400 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2b1f072c3161f51a9041ea1b1883cebb = $(`<div id="html_2b1f072c3161f51a9041ea1b1883cebb" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Arcata<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95521<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> BayArea<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             829         </span>      </div>     </div>`)[0];
+                popup_e68617c55f4959d90f1325f7d7187400.setContent(html_2b1f072c3161f51a9041ea1b1883cebb);
+            
+        
+
+        marker_c86d895eb36cf3d143ea32601396923f.bindPopup(popup_e68617c55f4959d90f1325f7d7187400)
+        ;
+
+        
+    
+    
+            marker_c86d895eb36cf3d143ea32601396923f.bindTooltip(
+                `<div>
+                     Student | BayArea | Population: 829
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c86d895eb36cf3d143ea32601396923f.setIcon(div_icon_2e6207705b502689d9226e2c8d4d7814);
+            
+    
+            var marker_c4413ab1af65a5764cd8c0a894d3ab1f = L.marker(
+                [40.8758639, -124.0842829],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_fb3bda6889cdaa07a0b30959102ad518 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#D62728;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_a4fbd992db9e626d75b87b899a04ebe0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f9624cbdc172677379e2aaca8608dd96 = $(`<div id="html_f9624cbdc172677379e2aaca8608dd96" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Arcata<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95521<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> LA<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             922         </span>      </div>     </div>`)[0];
+                popup_a4fbd992db9e626d75b87b899a04ebe0.setContent(html_f9624cbdc172677379e2aaca8608dd96);
+            
+        
+
+        marker_c4413ab1af65a5764cd8c0a894d3ab1f.bindPopup(popup_a4fbd992db9e626d75b87b899a04ebe0)
+        ;
+
+        
+    
+    
+            marker_c4413ab1af65a5764cd8c0a894d3ab1f.bindTooltip(
+                `<div>
+                     Student | LA | Population: 922
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c4413ab1af65a5764cd8c0a894d3ab1f.setIcon(div_icon_fb3bda6889cdaa07a0b30959102ad518);
+            
+    
+            var marker_2ce314d2026dfbb91b0b782f9a8e7416 = L.marker(
+                [40.8758639, -124.0842829],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_a7dcaaca9f83e3643be191ea603da352 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#2E8B57;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_6248023ef84cd3ee991f5f23f3282f11 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3ccf27a64a5e238ad30ff32439ba1936 = $(`<div id="html_3ccf27a64a5e238ad30ff32439ba1936" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Arcata<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95521<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> NorCal<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             644         </span>      </div>     </div>`)[0];
+                popup_6248023ef84cd3ee991f5f23f3282f11.setContent(html_3ccf27a64a5e238ad30ff32439ba1936);
+            
+        
+
+        marker_2ce314d2026dfbb91b0b782f9a8e7416.bindPopup(popup_6248023ef84cd3ee991f5f23f3282f11)
+        ;
+
+        
+    
+    
+            marker_2ce314d2026dfbb91b0b782f9a8e7416.bindTooltip(
+                `<div>
+                     Student | NorCal | Population: 644
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2ce314d2026dfbb91b0b782f9a8e7416.setIcon(div_icon_a7dcaaca9f83e3643be191ea603da352);
+            
+    
+            var marker_0eab41f9aa25e66d766942f6c21f0672 = L.marker(
+                [40.8758639, -124.0842829],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_790cd10e1e094ce24d9a00cc29cdcd01 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#8A2BE2;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_e9600e19bc07f26cf724a5121185241f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3805aff912e002f025aeeee051293598 = $(`<div id="html_3805aff912e002f025aeeee051293598" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Arcata<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95521<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> OutOfState<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             866         </span>      </div>     </div>`)[0];
+                popup_e9600e19bc07f26cf724a5121185241f.setContent(html_3805aff912e002f025aeeee051293598);
+            
+        
+
+        marker_0eab41f9aa25e66d766942f6c21f0672.bindPopup(popup_e9600e19bc07f26cf724a5121185241f)
+        ;
+
+        
+    
+    
+            marker_0eab41f9aa25e66d766942f6c21f0672.bindTooltip(
+                `<div>
+                     Student | OutOfState | Population: 866
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0eab41f9aa25e66d766942f6c21f0672.setIcon(div_icon_790cd10e1e094ce24d9a00cc29cdcd01);
+            
+    
+            var marker_7dff5ece626f294fc325870b1f592715 = L.marker(
+                [40.8758639, -124.0842829],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_b289c635c24a01569fc606468f053f08 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#2878B5;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_6cb31c202ecf1ebfcca8f1040bc83256 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8e698b5afd359bae7b18a0a9db38716c = $(`<div id="html_8e698b5afd359bae7b18a0a9db38716c" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Arcata<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95521<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> SanDiego<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             434         </span>      </div>     </div>`)[0];
+                popup_6cb31c202ecf1ebfcca8f1040bc83256.setContent(html_8e698b5afd359bae7b18a0a9db38716c);
+            
+        
+
+        marker_7dff5ece626f294fc325870b1f592715.bindPopup(popup_6cb31c202ecf1ebfcca8f1040bc83256)
+        ;
+
+        
+    
+    
+            marker_7dff5ece626f294fc325870b1f592715.bindTooltip(
+                `<div>
+                     Student | SanDiego | Population: 434
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7dff5ece626f294fc325870b1f592715.setIcon(div_icon_b289c635c24a01569fc606468f053f08);
+            
+    
+            var marker_2cb308b67ebe79fdf0c728a4f14026d7 = L.marker(
+                [40.8797133, -123.9792872],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_e825f4596d11fe7f09a0eabad8c17974 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:28.05458956322112px;height:28.05458956322112px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        clip-path:polygon(50% 0%, 0% 100%, 100% 100%);border:none;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_13534fc58f8b3bc32c1285f93246676c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4b3f11af6f797ced3d5a878834ddb756 = $(`<div id="html_4b3f11af6f797ced3d5a878834ddb756" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Blue Lake<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95525<br>          <hr>          <b>Role:</b> Faculty<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             36         </span>      </div>     </div>`)[0];
+                popup_13534fc58f8b3bc32c1285f93246676c.setContent(html_4b3f11af6f797ced3d5a878834ddb756);
+            
+        
+
+        marker_2cb308b67ebe79fdf0c728a4f14026d7.bindPopup(popup_13534fc58f8b3bc32c1285f93246676c)
+        ;
+
+        
+    
+    
+            marker_2cb308b67ebe79fdf0c728a4f14026d7.bindTooltip(
+                `<div>
+                     Faculty | Unknown | Population: 36
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2cb308b67ebe79fdf0c728a4f14026d7.setIcon(div_icon_e825f4596d11fe7f09a0eabad8c17974);
+            
+    
+            var marker_6319cfb417cd5da14d08509b27163ab9 = L.marker(
+                [40.8797133, -123.9792872],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_031982e993b9b5f928722f1882f940d3 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:27.482537807332402px;height:27.482537807332402px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:2px;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_95bbd5984dd6a04cc453fcfff51b536b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1bd78cbb120d3a3483d479984859b30a = $(`<div id="html_1bd78cbb120d3a3483d479984859b30a" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Blue Lake<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95525<br>          <hr>          <b>Role:</b> Staff/Admin<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             32         </span>      </div>     </div>`)[0];
+                popup_95bbd5984dd6a04cc453fcfff51b536b.setContent(html_1bd78cbb120d3a3483d479984859b30a);
+            
+        
+
+        marker_6319cfb417cd5da14d08509b27163ab9.bindPopup(popup_95bbd5984dd6a04cc453fcfff51b536b)
+        ;
+
+        
+    
+    
+            marker_6319cfb417cd5da14d08509b27163ab9.bindTooltip(
+                `<div>
+                     Staff/Admin | Unknown | Population: 32
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6319cfb417cd5da14d08509b27163ab9.setIcon(div_icon_031982e993b9b5f928722f1882f940d3);
+            
+    
+            var marker_e5b72a9fece1adfb8824bda306d1095a = L.marker(
+                [40.8797133, -123.9792872],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_29f37bfb0d63d1dfcfbede19211679d6 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:26.094379124341003px;height:26.094379124341003px;background-color:#F28E2B;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_74d0fa569aa67c2fa9428340b38ad56d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6d4623eabd95f606880daac00d0c330e = $(`<div id="html_6d4623eabd95f606880daac00d0c330e" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Blue Lake<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95525<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> BayArea<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             24         </span>      </div>     </div>`)[0];
+                popup_74d0fa569aa67c2fa9428340b38ad56d.setContent(html_6d4623eabd95f606880daac00d0c330e);
+            
+        
+
+        marker_e5b72a9fece1adfb8824bda306d1095a.bindPopup(popup_74d0fa569aa67c2fa9428340b38ad56d)
+        ;
+
+        
+    
+    
+            marker_e5b72a9fece1adfb8824bda306d1095a.bindTooltip(
+                `<div>
+                     Student | BayArea | Population: 24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e5b72a9fece1adfb8824bda306d1095a.setIcon(div_icon_29f37bfb0d63d1dfcfbede19211679d6);
+            
+    
+            var marker_38049e329deda08a693ca437b363f450 = L.marker(
+                [40.8797133, -123.9792872],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_e93bcd2476a4a36035fc6d1edead6a3e = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:30.036665926162357px;height:30.036665926162357px;background-color:#D62728;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_fbaf4b6893f0bca9511684c780dd0d57 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a99b4bddbdfd3235819a15ce227a4567 = $(`<div id="html_a99b4bddbdfd3235819a15ce227a4567" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Blue Lake<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95525<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> LA<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             54         </span>      </div>     </div>`)[0];
+                popup_fbaf4b6893f0bca9511684c780dd0d57.setContent(html_a99b4bddbdfd3235819a15ce227a4567);
+            
+        
+
+        marker_38049e329deda08a693ca437b363f450.bindPopup(popup_fbaf4b6893f0bca9511684c780dd0d57)
+        ;
+
+        
+    
+    
+            marker_38049e329deda08a693ca437b363f450.bindTooltip(
+                `<div>
+                     Student | LA | Population: 54
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_38049e329deda08a693ca437b363f450.setIcon(div_icon_e93bcd2476a4a36035fc6d1edead6a3e);
+            
+    
+            var marker_d622faef86badb2dd527a8f880325c78 = L.marker(
+                [40.8797133, -123.9792872],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_62cbbf62b92458c4b3ffd4d60f320b30 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:26.66102255087602px;height:26.66102255087602px;background-color:#2E8B57;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_2fdfbf98fce6e24a69c058dd59c6a362 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_67875da7dc0f11c0da1c49488ba92c10 = $(`<div id="html_67875da7dc0f11c0da1c49488ba92c10" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Blue Lake<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95525<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> NorCal<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             27         </span>      </div>     </div>`)[0];
+                popup_2fdfbf98fce6e24a69c058dd59c6a362.setContent(html_67875da7dc0f11c0da1c49488ba92c10);
+            
+        
+
+        marker_d622faef86badb2dd527a8f880325c78.bindPopup(popup_2fdfbf98fce6e24a69c058dd59c6a362)
+        ;
+
+        
+    
+    
+            marker_d622faef86badb2dd527a8f880325c78.bindTooltip(
+                `<div>
+                     Student | NorCal | Population: 27
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d622faef86badb2dd527a8f880325c78.setIcon(div_icon_62cbbf62b92458c4b3ffd4d60f320b30);
+            
+    
+            var marker_74502a60b5f1ef803fd7a6f5ec878e95 = L.marker(
+                [40.8797133, -123.9792872],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_4bfbea2d04ba70556ecd880d8c879b1d = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:27.91759469228055px;height:27.91759469228055px;background-color:#8A2BE2;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_76b8ef258560d29db5a699b4b7057599 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6d3849928f1683bd39f7ce62bc946215 = $(`<div id="html_6d3849928f1683bd39f7ce62bc946215" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Blue Lake<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95525<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> OutOfState<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             35         </span>      </div>     </div>`)[0];
+                popup_76b8ef258560d29db5a699b4b7057599.setContent(html_6d3849928f1683bd39f7ce62bc946215);
+            
+        
+
+        marker_74502a60b5f1ef803fd7a6f5ec878e95.bindPopup(popup_76b8ef258560d29db5a699b4b7057599)
+        ;
+
+        
+    
+    
+            marker_74502a60b5f1ef803fd7a6f5ec878e95.bindTooltip(
+                `<div>
+                     Student | OutOfState | Population: 35
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_74502a60b5f1ef803fd7a6f5ec878e95.setIcon(div_icon_4bfbea2d04ba70556ecd880d8c879b1d);
+            
+    
+            var marker_82fb224a452af1061cf574955c4bec9a = L.marker(
+                [40.8797133, -123.9792872],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_449a4d5a619b2dd8f738e72922d51c2b = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:25.89026915173973px;height:25.89026915173973px;background-color:#2878B5;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_fdf9b6679f4ea5bf25bfef92f210ae78 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_087772a0bcc9134cab6ab19636056aa0 = $(`<div id="html_087772a0bcc9134cab6ab19636056aa0" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Blue Lake<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95525<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> SanDiego<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             23         </span>      </div>     </div>`)[0];
+                popup_fdf9b6679f4ea5bf25bfef92f210ae78.setContent(html_087772a0bcc9134cab6ab19636056aa0);
+            
+        
+
+        marker_82fb224a452af1061cf574955c4bec9a.bindPopup(popup_fdf9b6679f4ea5bf25bfef92f210ae78)
+        ;
+
+        
+    
+    
+            marker_82fb224a452af1061cf574955c4bec9a.bindTooltip(
+                `<div>
+                     Student | SanDiego | Population: 23
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_82fb224a452af1061cf574955c4bec9a.setIcon(div_icon_449a4d5a619b2dd8f738e72922d51c2b);
+            
+    
+            var marker_951a473740a4c3d1d010f7f579822545 = L.marker(
+                [40.7904527, -124.1573557],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_3feb19d472e09e1570e1c727192a21fd = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:34.81422315129954px;height:34.81422315129954px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        clip-path:polygon(50% 0%, 0% 100%, 100% 100%);border:none;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_87d53e68c60a8727a4954669d162017a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3021c975e02da1cea28d6a6a7bc1b9b9 = $(`<div id="html_3021c975e02da1cea28d6a6a7bc1b9b9" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Eureka<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95501<br>          <hr>          <b>Role:</b> Faculty<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             142         </span>      </div>     </div>`)[0];
+                popup_87d53e68c60a8727a4954669d162017a.setContent(html_3021c975e02da1cea28d6a6a7bc1b9b9);
+            
+        
+
+        marker_951a473740a4c3d1d010f7f579822545.bindPopup(popup_87d53e68c60a8727a4954669d162017a)
+        ;
+
+        
+    
+    
+            marker_951a473740a4c3d1d010f7f579822545.bindTooltip(
+                `<div>
+                     Faculty | Unknown | Population: 142
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_951a473740a4c3d1d010f7f579822545.setIcon(div_icon_3feb19d472e09e1570e1c727192a21fd);
+            
+    
+            var marker_7350d10c54ebbfbadfbc8e1d29e6d533 = L.marker(
+                [40.7904527, -124.1573557],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_4e45a84bdaf012c0dc1274e72a1d6739 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:2px;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_fe7425400e3ce27294dc4fa8b8708ff5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7cb418970e3f5ab25ed7101930ddd11b = $(`<div id="html_7cb418970e3f5ab25ed7101930ddd11b" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Eureka<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95501<br>          <hr>          <b>Role:</b> Staff/Admin<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             264         </span>      </div>     </div>`)[0];
+                popup_fe7425400e3ce27294dc4fa8b8708ff5.setContent(html_7cb418970e3f5ab25ed7101930ddd11b);
+            
+        
+
+        marker_7350d10c54ebbfbadfbc8e1d29e6d533.bindPopup(popup_fe7425400e3ce27294dc4fa8b8708ff5)
+        ;
+
+        
+    
+    
+            marker_7350d10c54ebbfbadfbc8e1d29e6d533.bindTooltip(
+                `<div>
+                     Staff/Admin | Unknown | Population: 264
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7350d10c54ebbfbadfbc8e1d29e6d533.setIcon(div_icon_4e45a84bdaf012c0dc1274e72a1d6739);
+            
+    
+            var marker_a787ce0dab4c7470378c665cdc4dd707 = L.marker(
+                [40.7904527, -124.1573557],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_cee5a329cedaf01f94dcec9973be6b36 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#F28E2B;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_55195e774292ffe66bbf116dbee90e74 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f61e09a55d00ed201afad48462980578 = $(`<div id="html_f61e09a55d00ed201afad48462980578" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Eureka<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95501<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> BayArea<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             329         </span>      </div>     </div>`)[0];
+                popup_55195e774292ffe66bbf116dbee90e74.setContent(html_f61e09a55d00ed201afad48462980578);
+            
+        
+
+        marker_a787ce0dab4c7470378c665cdc4dd707.bindPopup(popup_55195e774292ffe66bbf116dbee90e74)
+        ;
+
+        
+    
+    
+            marker_a787ce0dab4c7470378c665cdc4dd707.bindTooltip(
+                `<div>
+                     Student | BayArea | Population: 329
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a787ce0dab4c7470378c665cdc4dd707.setIcon(div_icon_cee5a329cedaf01f94dcec9973be6b36);
+            
+    
+            var marker_6b8727f0ddf02a4e38c59966ea7d5996 = L.marker(
+                [40.7904527, -124.1573557],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_80b12b5b99a9874ff5ccb0b41dd950ed = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#D62728;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_385d89e8cc2932fd4ecbf8572078b7da = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c3bf50a60e8c2d8d3eb0ad34b3ee2511 = $(`<div id="html_c3bf50a60e8c2d8d3eb0ad34b3ee2511" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Eureka<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95501<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> LA<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             314         </span>      </div>     </div>`)[0];
+                popup_385d89e8cc2932fd4ecbf8572078b7da.setContent(html_c3bf50a60e8c2d8d3eb0ad34b3ee2511);
+            
+        
+
+        marker_6b8727f0ddf02a4e38c59966ea7d5996.bindPopup(popup_385d89e8cc2932fd4ecbf8572078b7da)
+        ;
+
+        
+    
+    
+            marker_6b8727f0ddf02a4e38c59966ea7d5996.bindTooltip(
+                `<div>
+                     Student | LA | Population: 314
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6b8727f0ddf02a4e38c59966ea7d5996.setIcon(div_icon_80b12b5b99a9874ff5ccb0b41dd950ed);
+            
+    
+            var marker_c7f6b824c02cbb44c7be0298ba76d2aa = L.marker(
+                [40.7904527, -124.1573557],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_db6f00fa019ccc1bbad23e56d4cbb370 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#2E8B57;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_779dcab175db162b3cf207d441ce0e2a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_569c945071c609310b24d47281a3c5a4 = $(`<div id="html_569c945071c609310b24d47281a3c5a4" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Eureka<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95501<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> NorCal<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             234         </span>      </div>     </div>`)[0];
+                popup_779dcab175db162b3cf207d441ce0e2a.setContent(html_569c945071c609310b24d47281a3c5a4);
+            
+        
+
+        marker_c7f6b824c02cbb44c7be0298ba76d2aa.bindPopup(popup_779dcab175db162b3cf207d441ce0e2a)
+        ;
+
+        
+    
+    
+            marker_c7f6b824c02cbb44c7be0298ba76d2aa.bindTooltip(
+                `<div>
+                     Student | NorCal | Population: 234
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c7f6b824c02cbb44c7be0298ba76d2aa.setIcon(div_icon_db6f00fa019ccc1bbad23e56d4cbb370);
+            
+    
+            var marker_56cde98adc76be4d1d529305fdf1faa6 = L.marker(
+                [40.7904527, -124.1573557],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_5b64ceb225abcc944f4ea60b5be77bb8 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#8A2BE2;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_7de283dd85c76467d25dbfe2d2c005e7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1a2018496c8346c050ab1787ca02929f = $(`<div id="html_1a2018496c8346c050ab1787ca02929f" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Eureka<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95501<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> OutOfState<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             285         </span>      </div>     </div>`)[0];
+                popup_7de283dd85c76467d25dbfe2d2c005e7.setContent(html_1a2018496c8346c050ab1787ca02929f);
+            
+        
+
+        marker_56cde98adc76be4d1d529305fdf1faa6.bindPopup(popup_7de283dd85c76467d25dbfe2d2c005e7)
+        ;
+
+        
+    
+    
+            marker_56cde98adc76be4d1d529305fdf1faa6.bindTooltip(
+                `<div>
+                     Student | OutOfState | Population: 285
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_56cde98adc76be4d1d529305fdf1faa6.setIcon(div_icon_5b64ceb225abcc944f4ea60b5be77bb8);
+            
+    
+            var marker_5eb7658f6b4c69462ac1c13c190f1933 = L.marker(
+                [40.7904527, -124.1573557],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_e1696a45a5e90308810a7f20456012e5 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:35.880748662869145px;height:35.880748662869145px;background-color:#2878B5;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_bb4b3a644e3c01191835f2d6a4680b95 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c002d1a6f1680e4dafaf669984251c8a = $(`<div id="html_c002d1a6f1680e4dafaf669984251c8a" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Eureka<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95501<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> SanDiego<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             176         </span>      </div>     </div>`)[0];
+                popup_bb4b3a644e3c01191835f2d6a4680b95.setContent(html_c002d1a6f1680e4dafaf669984251c8a);
+            
+        
+
+        marker_5eb7658f6b4c69462ac1c13c190f1933.bindPopup(popup_bb4b3a644e3c01191835f2d6a4680b95)
+        ;
+
+        
+    
+    
+            marker_5eb7658f6b4c69462ac1c13c190f1933.bindTooltip(
+                `<div>
+                     Student | SanDiego | Population: 176
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5eb7658f6b4c69462ac1c13c190f1933.setIcon(div_icon_e1696a45a5e90308810a7f20456012e5);
+            
+    
+            var marker_d61ca16c171fba963dc6442fb0fcb457 = L.marker(
+                [40.5847485, -124.1450111],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_62ceda001482c27a5db9aec4f429ffa2 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:24.722194895832203px;height:24.722194895832203px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        clip-path:polygon(50% 0%, 0% 100%, 100% 100%);border:none;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_ef710cc5afb0feded676c927e9053bea = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3b0105c8a62703ccd61a9bc7314b0dc2 = $(`<div id="html_3b0105c8a62703ccd61a9bc7314b0dc2" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Fortuna<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95540<br>          <hr>          <b>Role:</b> Faculty<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             18         </span>      </div>     </div>`)[0];
+                popup_ef710cc5afb0feded676c927e9053bea.setContent(html_3b0105c8a62703ccd61a9bc7314b0dc2);
+            
+        
+
+        marker_d61ca16c171fba963dc6442fb0fcb457.bindPopup(popup_ef710cc5afb0feded676c927e9053bea)
+        ;
+
+        
+    
+    
+            marker_d61ca16c171fba963dc6442fb0fcb457.bindTooltip(
+                `<div>
+                     Faculty | Unknown | Population: 18
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d61ca16c171fba963dc6442fb0fcb457.setIcon(div_icon_62ceda001482c27a5db9aec4f429ffa2);
+            
+    
+            var marker_77c6e2b9296d63d81d16b91e4d1d8e52 = L.marker(
+                [40.5847485, -124.1450111],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_b3c759d9438f1197a462d566c5dca9f2 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:30.036665926162357px;height:30.036665926162357px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:2px;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_ef39a2f5722d6b7590a7c7107439b4bd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_53bc5e687259b7cc84df23eaac89cf15 = $(`<div id="html_53bc5e687259b7cc84df23eaac89cf15" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Fortuna<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95540<br>          <hr>          <b>Role:</b> Staff/Admin<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             54         </span>      </div>     </div>`)[0];
+                popup_ef39a2f5722d6b7590a7c7107439b4bd.setContent(html_53bc5e687259b7cc84df23eaac89cf15);
+            
+        
+
+        marker_77c6e2b9296d63d81d16b91e4d1d8e52.bindPopup(popup_ef39a2f5722d6b7590a7c7107439b4bd)
+        ;
+
+        
+    
+    
+            marker_77c6e2b9296d63d81d16b91e4d1d8e52.bindTooltip(
+                `<div>
+                     Staff/Admin | Unknown | Population: 54
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_77c6e2b9296d63d81d16b91e4d1d8e52.setIcon(div_icon_b3c759d9438f1197a462d566c5dca9f2);
+            
+    
+            var marker_cd16b2b4910445e7ddd41f5c7e59053b = L.marker(
+                [40.5847485, -124.1450111],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_9ff245ed7c6e17b5c14147834b1a422a = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:27.482537807332402px;height:27.482537807332402px;background-color:#F28E2B;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_9906eb0083a7815cd0593f407cf9bc68 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a914c333a990e1d68cfc3f624f3b85e6 = $(`<div id="html_a914c333a990e1d68cfc3f624f3b85e6" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Fortuna<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95540<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> BayArea<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             32         </span>      </div>     </div>`)[0];
+                popup_9906eb0083a7815cd0593f407cf9bc68.setContent(html_a914c333a990e1d68cfc3f624f3b85e6);
+            
+        
+
+        marker_cd16b2b4910445e7ddd41f5c7e59053b.bindPopup(popup_9906eb0083a7815cd0593f407cf9bc68)
+        ;
+
+        
+    
+    
+            marker_cd16b2b4910445e7ddd41f5c7e59053b.bindTooltip(
+                `<div>
+                     Student | BayArea | Population: 32
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cd16b2b4910445e7ddd41f5c7e59053b.setIcon(div_icon_9ff245ed7c6e17b5c14147834b1a422a);
+            
+    
+            var marker_5daab34103350343e3186ae49f96014d = L.marker(
+                [40.5847485, -124.1450111],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_47038c3a1370ef4047e136de767ab31d = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:24.722194895832203px;height:24.722194895832203px;background-color:#D62728;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_a99aabe7ca650759ff934f105732e5d2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5b8462c56bde66bcf8ab6df72409d88b = $(`<div id="html_5b8462c56bde66bcf8ab6df72409d88b" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Fortuna<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95540<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> LA<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             18         </span>      </div>     </div>`)[0];
+                popup_a99aabe7ca650759ff934f105732e5d2.setContent(html_5b8462c56bde66bcf8ab6df72409d88b);
+            
+        
+
+        marker_5daab34103350343e3186ae49f96014d.bindPopup(popup_a99aabe7ca650759ff934f105732e5d2)
+        ;
+
+        
+    
+    
+            marker_5daab34103350343e3186ae49f96014d.bindTooltip(
+                `<div>
+                     Student | LA | Population: 18
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5daab34103350343e3186ae49f96014d.setIcon(div_icon_47038c3a1370ef4047e136de767ab31d);
+            
+    
+            var marker_48d08b11d7cbaead3bcfa0e5903de1bd = L.marker(
+                [40.5847485, -124.1450111],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_9cf480fce83d6db211158c6813306be6 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:26.29048269010741px;height:26.29048269010741px;background-color:#2E8B57;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_cb0feb84e4319c5265320406071e00c6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6e45ef2c55f700a32a61ff3aef6e51ef = $(`<div id="html_6e45ef2c55f700a32a61ff3aef6e51ef" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Fortuna<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95540<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> NorCal<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             25         </span>      </div>     </div>`)[0];
+                popup_cb0feb84e4319c5265320406071e00c6.setContent(html_6e45ef2c55f700a32a61ff3aef6e51ef);
+            
+        
+
+        marker_48d08b11d7cbaead3bcfa0e5903de1bd.bindPopup(popup_cb0feb84e4319c5265320406071e00c6)
+        ;
+
+        
+    
+    
+            marker_48d08b11d7cbaead3bcfa0e5903de1bd.bindTooltip(
+                `<div>
+                     Student | NorCal | Population: 25
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_48d08b11d7cbaead3bcfa0e5903de1bd.setIcon(div_icon_9cf480fce83d6db211158c6813306be6);
+            
+    
+            var marker_3a938f0d77870c4862be7558c271881e = L.marker(
+                [40.5847485, -124.1450111],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_7c4b6decbe2bffdad8803f419c6f299c = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:24.978661367769952px;height:24.978661367769952px;background-color:#8A2BE2;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_ea9556c95c5684256e0173f4051c3acd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cc1ae84b55ceb0643a70b2116bb238a1 = $(`<div id="html_cc1ae84b55ceb0643a70b2116bb238a1" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Fortuna<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95540<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> OutOfState<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             19         </span>      </div>     </div>`)[0];
+                popup_ea9556c95c5684256e0173f4051c3acd.setContent(html_cc1ae84b55ceb0643a70b2116bb238a1);
+            
+        
+
+        marker_3a938f0d77870c4862be7558c271881e.bindPopup(popup_ea9556c95c5684256e0173f4051c3acd)
+        ;
+
+        
+    
+    
+            marker_3a938f0d77870c4862be7558c271881e.bindTooltip(
+                `<div>
+                     Student | OutOfState | Population: 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3a938f0d77870c4862be7558c271881e.setIcon(div_icon_7c4b6decbe2bffdad8803f419c6f299c);
+            
+    
+            var marker_99445342503a04975056105f02f2fdc6 = L.marker(
+                [40.5847485, -124.1450111],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_bac61f7a61c89f2ae435d4b9e0592162 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:22.82474678730768px;height:22.82474678730768px;background-color:#2878B5;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_c2900f45e82af79c60a7b88a0434d4d7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e9bb8df83cf1cbe20461f6be11d7bb45 = $(`<div id="html_e9bb8df83cf1cbe20461f6be11d7bb45" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Fortuna<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95540<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> SanDiego<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             12         </span>      </div>     </div>`)[0];
+                popup_c2900f45e82af79c60a7b88a0434d4d7.setContent(html_e9bb8df83cf1cbe20461f6be11d7bb45);
+            
+        
+
+        marker_99445342503a04975056105f02f2fdc6.bindPopup(popup_c2900f45e82af79c60a7b88a0434d4d7)
+        ;
+
+        
+    
+    
+            marker_99445342503a04975056105f02f2fdc6.bindTooltip(
+                `<div>
+                     Student | SanDiego | Population: 12
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_99445342503a04975056105f02f2fdc6.setIcon(div_icon_bac61f7a61c89f2ae435d4b9e0592162);
+            
+    
+            var marker_c7938f4153b66d203fb54c723600761c = L.marker(
+                [40.942496, -124.095907],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_5c7dba76db83c5625627a1ad39ee7efe = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:35.019731529727295px;height:35.019731529727295px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        clip-path:polygon(50% 0%, 0% 100%, 100% 100%);border:none;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_dbb36c66ebef89d70ec2f3de07441fe6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e0332f3a99b4cf19e86e60a2da3119e6 = $(`<div id="html_e0332f3a99b4cf19e86e60a2da3119e6" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> McKinleyville<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95519<br>          <hr>          <b>Role:</b> Faculty<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             148         </span>      </div>     </div>`)[0];
+                popup_dbb36c66ebef89d70ec2f3de07441fe6.setContent(html_e0332f3a99b4cf19e86e60a2da3119e6);
+            
+        
+
+        marker_c7938f4153b66d203fb54c723600761c.bindPopup(popup_dbb36c66ebef89d70ec2f3de07441fe6)
+        ;
+
+        
+    
+    
+            marker_c7938f4153b66d203fb54c723600761c.bindTooltip(
+                `<div>
+                     Faculty | Unknown | Population: 148
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c7938f4153b66d203fb54c723600761c.setIcon(div_icon_5c7dba76db83c5625627a1ad39ee7efe);
+            
+    
+            var marker_df1a0473766b9cf74e21c0ad9d690d02 = L.marker(
+                [40.942496, -124.095907],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_fa8014b09e263d0f34748a37c4a2e32a = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:2px;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_55cb9c2d15dbaba328333eb9656374d4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_59b7f6333c5539f97841f46e9e7cb4ee = $(`<div id="html_59b7f6333c5539f97841f46e9e7cb4ee" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> McKinleyville<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95519<br>          <hr>          <b>Role:</b> Staff/Admin<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             186         </span>      </div>     </div>`)[0];
+                popup_55cb9c2d15dbaba328333eb9656374d4.setContent(html_59b7f6333c5539f97841f46e9e7cb4ee);
+            
+        
+
+        marker_df1a0473766b9cf74e21c0ad9d690d02.bindPopup(popup_55cb9c2d15dbaba328333eb9656374d4)
+        ;
+
+        
+    
+    
+            marker_df1a0473766b9cf74e21c0ad9d690d02.bindTooltip(
+                `<div>
+                     Staff/Admin | Unknown | Population: 186
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_df1a0473766b9cf74e21c0ad9d690d02.setIcon(div_icon_fa8014b09e263d0f34748a37c4a2e32a);
+            
+    
+            var marker_e355382806014de23ac7cdf3c0f41f72 = L.marker(
+                [40.942496, -124.095907],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_02038d0221f40eb8590f96e9cad05228 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#F28E2B;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_ccd83a6d8ad5e4422592a5f8120d6955 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5206b4b5a34a2d15f88c332797700a9f = $(`<div id="html_5206b4b5a34a2d15f88c332797700a9f" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> McKinleyville<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95519<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> BayArea<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             228         </span>      </div>     </div>`)[0];
+                popup_ccd83a6d8ad5e4422592a5f8120d6955.setContent(html_5206b4b5a34a2d15f88c332797700a9f);
+            
+        
+
+        marker_e355382806014de23ac7cdf3c0f41f72.bindPopup(popup_ccd83a6d8ad5e4422592a5f8120d6955)
+        ;
+
+        
+    
+    
+            marker_e355382806014de23ac7cdf3c0f41f72.bindTooltip(
+                `<div>
+                     Student | BayArea | Population: 228
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e355382806014de23ac7cdf3c0f41f72.setIcon(div_icon_02038d0221f40eb8590f96e9cad05228);
+            
+    
+            var marker_8fc510a6beb672f04ecf05b7fb764d5e = L.marker(
+                [40.942496, -124.095907],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_98ab08f153f4fd02afe2e5d26da8497c = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#D62728;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_cf079e66e2a63e68c206df564bcfdecd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1f7cb76a256bd5fe77cf7047718e52fe = $(`<div id="html_1f7cb76a256bd5fe77cf7047718e52fe" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> McKinleyville<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95519<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> LA<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             256         </span>      </div>     </div>`)[0];
+                popup_cf079e66e2a63e68c206df564bcfdecd.setContent(html_1f7cb76a256bd5fe77cf7047718e52fe);
+            
+        
+
+        marker_8fc510a6beb672f04ecf05b7fb764d5e.bindPopup(popup_cf079e66e2a63e68c206df564bcfdecd)
+        ;
+
+        
+    
+    
+            marker_8fc510a6beb672f04ecf05b7fb764d5e.bindTooltip(
+                `<div>
+                     Student | LA | Population: 256
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8fc510a6beb672f04ecf05b7fb764d5e.setIcon(div_icon_98ab08f153f4fd02afe2e5d26da8497c);
+            
+    
+            var marker_09ff0a939bd88689ab61dc8257445ae9 = L.marker(
+                [40.942496, -124.095907],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_3958a5f7cb39beb39dfb9d835ff170f1 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:35.936929029203775px;height:35.936929029203775px;background-color:#2E8B57;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_6e43651926fbc18fb697a911ae43f2fa = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8b55f28ffd3fe835005cf1e2687705a1 = $(`<div id="html_8b55f28ffd3fe835005cf1e2687705a1" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> McKinleyville<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95519<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> NorCal<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             178         </span>      </div>     </div>`)[0];
+                popup_6e43651926fbc18fb697a911ae43f2fa.setContent(html_8b55f28ffd3fe835005cf1e2687705a1);
+            
+        
+
+        marker_09ff0a939bd88689ab61dc8257445ae9.bindPopup(popup_6e43651926fbc18fb697a911ae43f2fa)
+        ;
+
+        
+    
+    
+            marker_09ff0a939bd88689ab61dc8257445ae9.bindTooltip(
+                `<div>
+                     Student | NorCal | Population: 178
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_09ff0a939bd88689ab61dc8257445ae9.setIcon(div_icon_3958a5f7cb39beb39dfb9d835ff170f1);
+            
+    
+            var marker_c08669ee430be6f58c161d70c3f71c24 = L.marker(
+                [40.942496, -124.095907],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_b1b4111d8967a7956aefbee7c29ef843 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:36px;height:36px;background-color:#8A2BE2;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_ab36426e50dc2b007fcb1356f0ea4929 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4d8e05a9d5e4c553e6e3219c01587171 = $(`<div id="html_4d8e05a9d5e4c553e6e3219c01587171" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> McKinleyville<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95519<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> OutOfState<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             191         </span>      </div>     </div>`)[0];
+                popup_ab36426e50dc2b007fcb1356f0ea4929.setContent(html_4d8e05a9d5e4c553e6e3219c01587171);
+            
+        
+
+        marker_c08669ee430be6f58c161d70c3f71c24.bindPopup(popup_ab36426e50dc2b007fcb1356f0ea4929)
+        ;
+
+        
+    
+    
+            marker_c08669ee430be6f58c161d70c3f71c24.bindTooltip(
+                `<div>
+                     Student | OutOfState | Population: 191
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c08669ee430be6f58c161d70c3f71c24.setIcon(div_icon_b1b4111d8967a7956aefbee7c29ef843);
+            
+    
+            var marker_5798a7b16a9bddefcbcd1a48fa4b5c33 = L.marker(
+                [40.942496, -124.095907],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_f5007ff576d938b8677af1026c89df78 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:33.81086967398878px;height:33.81086967398878px;background-color:#2878B5;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_d06e80b968581bdd862b7d41259a78f0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8f2c32d5b3f1f0561ca8cb4d729279c2 = $(`<div id="html_8f2c32d5b3f1f0561ca8cb4d729279c2" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> McKinleyville<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95519<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> SanDiego<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             116         </span>      </div>     </div>`)[0];
+                popup_d06e80b968581bdd862b7d41259a78f0.setContent(html_8f2c32d5b3f1f0561ca8cb4d729279c2);
+            
+        
+
+        marker_5798a7b16a9bddefcbcd1a48fa4b5c33.bindPopup(popup_d06e80b968581bdd862b7d41259a78f0)
+        ;
+
+        
+    
+    
+            marker_5798a7b16a9bddefcbcd1a48fa4b5c33.bindTooltip(
+                `<div>
+                     Student | SanDiego | Population: 116
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5798a7b16a9bddefcbcd1a48fa4b5c33.setIcon(div_icon_f5007ff576d938b8677af1026c89df78);
+            
+    
+            var marker_efd4bc1f37616cc0f05745c680789a46 = L.marker(
+                [41.0671026, -124.1341897],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_0144f0090f226968b64074136200a055 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:26.29048269010741px;height:26.29048269010741px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        clip-path:polygon(50% 0%, 0% 100%, 100% 100%);border:none;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_ee07ed655a77510294d0bfdf17ac770f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_36be4df41e30aed45c94c17310a595e4 = $(`<div id="html_36be4df41e30aed45c94c17310a595e4" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Trinidad<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95570<br>          <hr>          <b>Role:</b> Faculty<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             25         </span>      </div>     </div>`)[0];
+                popup_ee07ed655a77510294d0bfdf17ac770f.setContent(html_36be4df41e30aed45c94c17310a595e4);
+            
+        
+
+        marker_efd4bc1f37616cc0f05745c680789a46.bindPopup(popup_ee07ed655a77510294d0bfdf17ac770f)
+        ;
+
+        
+    
+    
+            marker_efd4bc1f37616cc0f05745c680789a46.bindTooltip(
+                `<div>
+                     Faculty | Unknown | Population: 25
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_efd4bc1f37616cc0f05745c680789a46.setIcon(div_icon_0144f0090f226968b64074136200a055);
+            
+    
+            var marker_4e2eae04453f37dab6dfd5bca5c51e27 = L.marker(
+                [41.0671026, -124.1341897],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_982690d15343ea11b8995e0cd1c327d3 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:27.16993602242573px;height:27.16993602242573px;background-color:#808080;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:2px;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_a344d7e1cd1705173de3deff8c40ea71 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c3e382f1a4e19b557094da209ede2e50 = $(`<div id="html_c3e382f1a4e19b557094da209ede2e50" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Trinidad<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95570<br>          <hr>          <b>Role:</b> Staff/Admin<br>         <b>Permanent Region:</b> Unknown<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             30         </span>      </div>     </div>`)[0];
+                popup_a344d7e1cd1705173de3deff8c40ea71.setContent(html_c3e382f1a4e19b557094da209ede2e50);
+            
+        
+
+        marker_4e2eae04453f37dab6dfd5bca5c51e27.bindPopup(popup_a344d7e1cd1705173de3deff8c40ea71)
+        ;
+
+        
+    
+    
+            marker_4e2eae04453f37dab6dfd5bca5c51e27.bindTooltip(
+                `<div>
+                     Staff/Admin | Unknown | Population: 30
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4e2eae04453f37dab6dfd5bca5c51e27.setIcon(div_icon_982690d15343ea11b8995e0cd1c327d3);
+            
+    
+            var marker_8f0feffeb25edb8dc0ccac28c07f134d = L.marker(
+                [41.0671026, -124.1341897],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_4c6de53d86384d1fd81118d8604e294d = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:25.67747107964575px;height:25.67747107964575px;background-color:#F28E2B;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_a90a0aea95c2b2fd29566e4d2987b990 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7427069abc5662c0294635c428cb9ba9 = $(`<div id="html_7427069abc5662c0294635c428cb9ba9" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Trinidad<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95570<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> BayArea<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             22         </span>      </div>     </div>`)[0];
+                popup_a90a0aea95c2b2fd29566e4d2987b990.setContent(html_7427069abc5662c0294635c428cb9ba9);
+            
+        
+
+        marker_8f0feffeb25edb8dc0ccac28c07f134d.bindPopup(popup_a90a0aea95c2b2fd29566e4d2987b990)
+        ;
+
+        
+    
+    
+            marker_8f0feffeb25edb8dc0ccac28c07f134d.bindTooltip(
+                `<div>
+                     Student | BayArea | Population: 22
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8f0feffeb25edb8dc0ccac28c07f134d.setIcon(div_icon_4c6de53d86384d1fd81118d8604e294d);
+            
+    
+            var marker_7ec62831f580b5d332d8fab0773a6be7 = L.marker(
+                [41.0671026, -124.1341897],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_1a1ae73973f656225d9c923bc4157066 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:28.317808230648232px;height:28.317808230648232px;background-color:#D62728;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_c324ef27a0a04447e42d8a752e92699e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_121668c431ca63f28db4c4d16ed71f05 = $(`<div id="html_121668c431ca63f28db4c4d16ed71f05" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Trinidad<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95570<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> LA<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             38         </span>      </div>     </div>`)[0];
+                popup_c324ef27a0a04447e42d8a752e92699e.setContent(html_121668c431ca63f28db4c4d16ed71f05);
+            
+        
+
+        marker_7ec62831f580b5d332d8fab0773a6be7.bindPopup(popup_c324ef27a0a04447e42d8a752e92699e)
+        ;
+
+        
+    
+    
+            marker_7ec62831f580b5d332d8fab0773a6be7.bindTooltip(
+                `<div>
+                     Student | LA | Population: 38
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7ec62831f580b5d332d8fab0773a6be7.setIcon(div_icon_1a1ae73973f656225d9c923bc4157066);
+            
+    
+            var marker_4c2c1a26843c418e6f36c9db677b88d9 = L.marker(
+                [41.0671026, -124.1341897],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_bc69533e9b550ecaa0e75abe6c0073eb = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:24.16606672028108px;height:24.16606672028108px;background-color:#2E8B57;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_a5b1993f017cc2232c90addc55b9d060 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_38d4cecd20dc31090f49420603ef5051 = $(`<div id="html_38d4cecd20dc31090f49420603ef5051" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Trinidad<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95570<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> NorCal<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             16         </span>      </div>     </div>`)[0];
+                popup_a5b1993f017cc2232c90addc55b9d060.setContent(html_38d4cecd20dc31090f49420603ef5051);
+            
+        
+
+        marker_4c2c1a26843c418e6f36c9db677b88d9.bindPopup(popup_a5b1993f017cc2232c90addc55b9d060)
+        ;
+
+        
+    
+    
+            marker_4c2c1a26843c418e6f36c9db677b88d9.bindTooltip(
+                `<div>
+                     Student | NorCal | Population: 16
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4c2c1a26843c418e6f36c9db677b88d9.setIcon(div_icon_bc69533e9b550ecaa0e75abe6c0073eb);
+            
+    
+            var marker_ca8cc21feae14143f0c761aace25a2e4 = L.marker(
+                [41.0671026, -124.1341897],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_61e22aac5eb458894fda9e9d97612475 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:27.005986908310778px;height:27.005986908310778px;background-color:#8A2BE2;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_c3ca93a2cd7c1fd789d42f0add5848be = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1619febdaa479b4684a085d6bf44d695 = $(`<div id="html_1619febdaa479b4684a085d6bf44d695" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Trinidad<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95570<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> OutOfState<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             29         </span>      </div>     </div>`)[0];
+                popup_c3ca93a2cd7c1fd789d42f0add5848be.setContent(html_1619febdaa479b4684a085d6bf44d695);
+            
+        
+
+        marker_ca8cc21feae14143f0c761aace25a2e4.bindPopup(popup_c3ca93a2cd7c1fd789d42f0add5848be)
+        ;
+
+        
+    
+    
+            marker_ca8cc21feae14143f0c761aace25a2e4.bindTooltip(
+                `<div>
+                     Student | OutOfState | Population: 29
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ca8cc21feae14143f0c761aace25a2e4.setIcon(div_icon_61e22aac5eb458894fda9e9d97612475);
+            
+    
+            var marker_a4fc368b26fc3564d07a9e258cf55059 = L.marker(
+                [41.0671026, -124.1341897],
+                {
+}
+            ).addTo(marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c);
+        
+    
+            var div_icon_2aa1ec1651f24c8be6dff8958c37e73f = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width:26.094379124341003px;height:26.094379124341003px;background-color:#2878B5;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.5);\n        border-radius:50%;\n    \"\u003e\u003c/div\u003e\n    ",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_7efde32a62ce6981c537ea5ffc3cb021 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_659d40f968a6823803cc846cf2a438d8 = $(`<div id="html_659d40f968a6823803cc846cf2a438d8" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial; width:220px;">          <h4 style="margin-bottom:8px;">             Population Location         </h4>          <b>Current City:</b> Trinidad<br>         <b>State:</b> CA<br>         <b>ZIP Code:</b> 95570<br>          <hr>          <b>Role:</b> Student<br>         <b>Permanent Region:</b> SanDiego<br>          <hr>          <b>Population Count:</b>         <span style="font-size:18px; font-weight:bold;">             24         </span>      </div>     </div>`)[0];
+                popup_7efde32a62ce6981c537ea5ffc3cb021.setContent(html_659d40f968a6823803cc846cf2a438d8);
+            
+        
+
+        marker_a4fc368b26fc3564d07a9e258cf55059.bindPopup(popup_7efde32a62ce6981c537ea5ffc3cb021)
+        ;
+
+        
+    
+    
+            marker_a4fc368b26fc3564d07a9e258cf55059.bindTooltip(
+                `<div>
+                     Student | SanDiego | Population: 24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a4fc368b26fc3564d07a9e258cf55059.setIcon(div_icon_2aa1ec1651f24c8be6dff8958c37e73f);
+            
+    
+            marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c.addTo(map_4fdfc3d19d77a95b6096859dc8c8830c);
+        
+    
+            var layer_control_f283c181da19d25ae3128e37c68f1051_layers = {
+                base_layers : {
+                    "Esri World Street Map" : tile_layer_a1747285568c1672475763752a0f92b7,
+                },
+                overlays :  {
+                    "Population Distribution" : marker_cluster_69e1f7d6b686ec3e9aeeabacb1ae609c,
+                },
+            };
+            let layer_control_f283c181da19d25ae3128e37c68f1051 = L.control.layers(
+                layer_control_f283c181da19d25ae3128e37c68f1051_layers.base_layers,
+                layer_control_f283c181da19d25ae3128e37c68f1051_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_4fdfc3d19d77a95b6096859dc8c8830c);
+
+        
+    
+            var marker_336fad728639d13df9385311ab12f0af = L.marker(
+                [40.8021, -124.1637],
+                {
+}
+            ).addTo(map_4fdfc3d19d77a95b6096859dc8c8830c);
+        
+    
+        var popup_e4efffa7a8bbff3addab7999e7a37e6b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b70140a5d57805b43f2df7e509bd690e = $(`<div id="html_b70140a5d57805b43f2df7e509bd690e" style="width: 100.0%; height: 100.0%;">Test Marker - Eureka, California</div>`)[0];
+                popup_e4efffa7a8bbff3addab7999e7a37e6b.setContent(html_b70140a5d57805b43f2df7e509bd690e);
+            
+        
+
+        marker_336fad728639d13df9385311ab12f0af.bindPopup(popup_e4efffa7a8bbff3addab7999e7a37e6b)
+        ;
+
+        
+    
+    
+            marker_336fad728639d13df9385311ab12f0af.bindTooltip(
+                `<div>
+                     Test Marker
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

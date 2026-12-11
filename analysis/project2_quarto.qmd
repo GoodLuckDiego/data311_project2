@@ -1,0 +1,163 @@
+---
+title: "Minimal VDS Cleaning Example (tiny fake dataset)"
+subtitle: "DATA 311 · Pattern for Project 2 Stage 1"
+format: html
+execute:
+  echo: false
+  warning: false
+  message: false
+jupyter: python3
+---
+
+# Purpose of this example
+
+This is a template to follow on the real Project 2 files:
+
+1. Write **domain notes and action items in Markdown text** (VDS Steps 1–3).
+2. Put cleaning/validation in **Python (or R) code chunks**.
+3. **Suppress the code** in the rendered document (`echo: false`) so readers see the narrative + evidence.
+4. Make the **output a log of issues found / changes made** (and write a cleaned CSV without overwriting the raw file).
+
+The dataset below is fake outdoor-gear inventory (not the campus project data).
+
+# Step 1 — Domain / observational unit
+
+- **Observational unit:** one row = one student, faculty, or staff/admin. 
+- **`pop_id`** should be unique and in the following format: `POP_<S for student, A for staff/admin, or F for faculty>_<series of number>`. 
+- **`role`** should be in: `student`, `faculty`, `staff/admin`.
+- **`current_city`** should be located within Humboldt County.
+- **`permanent_state`** should be a two character string.
+- **`permanent_zip`** should be a 5-digit series of numbers
+
+# Step 2 — Load raw data (never overwrite it)
+
+```{python}
+#| label: load-raw
+from pathlib import Path
+import pandas as pd
+
+raw_path = Path(analysis\current_commuter_survey.ipynb)
+raw = pd.read_csv(raw_path)
+print(f"Loaded raw file: {raw_path.resolve()}")
+print(f"Rows: {len(raw)}")
+raw
+```
+
+# Step 3 — Action items (write these before “fixing”)
+
+| ID | Problem observed | VDS trait | Planned action |
+|----|------------------|-----------|----------------|
+| A1 | `condition` uses mixed case / undocumented `Excellent` | inconsistent values | Standardize case; **flag** `Excellent` for review (do not silently map) |
+| A2 | `replacement_cost` has `$`, text, and `free` | improper type / format | Parse to numeric; code `free` as 0 with a note |
+| A3 | `qty = -3` | invalid value | Flag row; do not invent the true quantity |
+| A4 | Duplicate `item_id` `G-104` | nonstandard / incomplete keys | Flag duplicates; keep both until source confirms |
+| A5 | Blank `item_id` | incomplete data | Flag missing key; do not invent an ID |
+
+# Step 4 — Clean + build a change / issue log
+
+Code is hidden in the rendered HTML (`echo: false` is set document-wide). What you should see below is the **log output**.
+
+```{python}
+#| label: clean-and-log
+from IPython.display import display
+
+clean = raw.copy()
+log_rows = []
+
+def log(row_index, item_id, column, old, new, action, note=""):
+    log_rows.append({
+        "row_index": row_index,
+        "item_id": item_id,
+        "column": column,
+        "old_value": old,
+        "new_value": new,
+        "action": action,
+        "note": note,
+    })
+
+# A1: condition case + flag Excellent
+for i, val in clean["condition"].items():
+    if pd.isna(val):
+        continue
+    standardized = str(val).strip().title()
+    if standardized == "Excellent":
+        log(i, clean.at[i, "item_id"], "condition", val, val, "FLAG", "Not in documented categories")
+    elif standardized != val:
+        log(i, clean.at[i, "item_id"], "condition", val, standardized, "STANDARDIZE", "Case only")
+        clean.at[i, "condition"] = standardized
+
+# A2: parse replacement_cost (object first so floats can replace messy strings)
+clean["replacement_cost"] = clean["replacement_cost"].astype(object)
+for i, val in clean["replacement_cost"].items():
+    raw_val = val
+    if pd.isna(val):
+        continue
+    s = str(val).strip().lower().replace("$", "").replace(",", "")
+    if s == "free":
+        log(i, clean.at[i, "item_id"], "replacement_cost", raw_val, 0.0, "RECODE", "Treat free as $0")
+        clean.at[i, "replacement_cost"] = 0.0
+    else:
+        try:
+            num = float(s.replace("dollars", "").strip())
+            if str(raw_val) != str(num):
+                log(i, clean.at[i, "item_id"], "replacement_cost", raw_val, num, "PARSE", "Currency/text to float")
+            clean.at[i, "replacement_cost"] = num
+        except ValueError:
+            log(i, clean.at[i, "item_id"], "replacement_cost", raw_val, raw_val, "FLAG", "Could not parse")
+clean["replacement_cost"] = pd.to_numeric(clean["replacement_cost"], errors="coerce")
+
+# A3: invalid qty
+for i, val in clean["qty"].items():
+    if pd.notna(val) and float(val) < 0:
+        log(i, clean.at[i, "item_id"], "qty", val, val, "FLAG", "Negative quantity; do not invent replacement")
+
+# A4–A5: keys
+dup_ids = clean["item_id"][clean["item_id"].duplicated(keep=False) & clean["item_id"].notna()]
+for i in dup_ids.index:
+    log(i, clean.at[i, "item_id"], "item_id", clean.at[i, "item_id"], clean.at[i, "item_id"], "FLAG", "Duplicate item_id")
+
+for i, val in clean["item_id"].items():
+    if pd.isna(val) or str(val).strip() == "":
+        log(i, "", "item_id", val, val, "FLAG", "Missing key; do not invent ID")
+
+change_log = pd.DataFrame(log_rows)
+print("Change / issue log (what a rendered Stage 1 doc should emphasize):")
+display(change_log)
+
+# Summary counts by variable (and by action type)
+print("\nSummary: number of logged issues/changes by variable")
+by_var = (
+    change_log.groupby("column", dropna=False)
+    .size()
+    .rename("n_log_rows")
+    .reset_index()
+    .sort_values("n_log_rows", ascending=False)
+)
+display(by_var)
+
+print("\nSummary: counts by variable × action")
+by_var_action = (
+    change_log.groupby(["column", "action"], dropna=False)
+    .size()
+    .rename("n")
+    .reset_index()
+    .sort_values(["column", "action"])
+)
+display(by_var_action)
+```
+
+# Step 5 — Save cleaned data beside the raw file
+
+```{python}
+#| label: write-clean
+out_path = Path("tiny_cleaned_gear.csv")
+clean.to_csv(out_path, index=False)
+print(f"Wrote cleaned file: {out_path.resolve()}")
+print("Raw file left untouched:", raw_path.resolve())
+print("\nCleaned preview:")
+clean
+```
+
+# Takeaway for Project 2
+
+Your Stage 1 Quarto file (for example `analysis/01_clean_data.qmd`) should read like this: **text action items → hidden cleaning code → visible row-level change log + summary counts by variable → cleaned CSVs written to `data/cleaned/`**.
