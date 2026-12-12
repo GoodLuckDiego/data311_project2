@@ -1,2 +1,9 @@
 requirements
 https://gsp.humboldt.edu/websites/ComuterCostCalculator/
+streamlit
+pandas
+numpy
+matplotlib
+requests
+pydeck
+polyline
