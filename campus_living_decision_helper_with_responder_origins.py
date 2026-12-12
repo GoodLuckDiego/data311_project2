@@ -1592,6 +1592,24 @@ with tab_helper:
 
     st.header("Nearby Places and Travel Times")
 
+    st.write(
+        "Use this dashboard to explore how your potential living location, "
+        "nearby destinations, and travel options could fit your student life. "
+        "It is a starting point for your own decision, not a universal "
+        "recommendation about whether to bring a car."
+    )
+
+    with st.expander("How to use this page"):
+        st.markdown(
+            "1. Enter your current or potential address in the sidebar.\n"
+            "2. Choose a destination category and search radius, then select "
+            "**Find destinations**.\n"
+            "3. Choose a place and travel mode to see a modeled route and "
+            "estimated travel time.\n"
+            "4. Consider how often you expect to make these trips, your "
+            "schedule, budget, and transportation needs."
+        )
+
     st.sidebar.markdown(
         "## Input your home / potential home address"
     )
@@ -1623,6 +1641,12 @@ with tab_helper:
         search_submitted = st.form_submit_button(
             "Find destinations"
         )
+
+    st.caption(
+        "Search results help you explore access from your chosen address. "
+        "The saved destination directory may not include every business or "
+        "service in the area."
+    )
 
     if search_submitted:
 
@@ -1854,6 +1878,13 @@ with tab_helper:
         "https://gsp.humboldt.edu/websites/ComuterCostCalculator/",
         label="Commuter Cost Calculator",
         icon="💰",
+    )
+
+    st.caption(
+        "These calculators can help you compare possible transportation "
+        "costs. Car expenses can include more than fuel, such as insurance, "
+        "maintenance, parking, and registration. Your actual costs depend "
+        "on your vehicle, travel habits, and circumstances."
     )
 
     st.write("## Do you plan to live on campus?")
@@ -2098,6 +2129,11 @@ with tab_commuter:
     if enriched_data is not None:
 
         st.markdown("### Additional map layer")
+        st.write(
+            "The optional layer summarizes approximate respondent locations "
+            "at ZIP-code or city level. It does not display individual home "
+            "addresses."
+        )
         show_responder_origins = st.checkbox(
             "Show where survey responders live",
             value=False,
