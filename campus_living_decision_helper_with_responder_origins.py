@@ -72,7 +72,7 @@ HTA_GTFS_URLS = [
 # Optional second dataset: aggregated locations of survey responders.
 # ZIP-level geocoding is intentional to avoid displaying individual home addresses.
 POPULATION_RESPONDERS_CSV = Path(
-    r"C:\Users\MARE\Documents\data311_project2\data\processed\population_addresses_cleaned_processed.csv"
+    "data/processed/population_addresses_cleaned_processed.csv"
 )
 POPULATION_LOCATION_LEVEL = "zip"  # Supported: "zip" or "address".
 POPULATION_GEOCODE_CACHE = OUTPUT_DIR / "current_location_cache.csv"
