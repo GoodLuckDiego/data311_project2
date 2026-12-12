@@ -432,6 +432,67 @@ st.page_link('https://www.kbb.com/new-cars/total-cost-of-ownership/', label='Car
 
 st.page_link('https://gsp.humboldt.edu/websites/ComuterCostCalculator/', label='Comuter Cost Calculator', icon="💰")
 
+# How people commute from each city
+st.write("## How do people commute from your city?")
+def load_commuter_survey():
+    survey_path = (
+        Path(__file__).resolve().parent
+        / "processed"
+        / "commuter_survey_v1.csv"
+    )
+    return pd.read_csv(survey_path)
+
+
+try:
+    survey = load_commuter_survey()
+except FileNotFoundError:
+    st.error("Missing processed/commuter_survey_v1.csv.")
+    survey = None
+
+if survey is not None:
+    modes = ["Bus", "Drive", "Walk"]
+    three_modes = survey[survey["mode_primary"].isin(modes)]
+    
+    survey_cities = {
+        city.casefold(): city for city in three_modes["city"].dropna().unique()
+    }
+    chosen_city = None
+
+    if not search:
+        st.info("Enter your address in the sidebar to see how people commute from your city.")
+    else:
+        address_parts = [part.strip() for part in search["matched_origin"].split(",")]
+        typed_city = address_parts[-3] if len(address_parts) >= 3 else ""
+        chosen_city = survey_cities.get(typed_city.casefold())
+
+        if chosen_city is None:
+            st.info(
+                f"We don't have commuter survey data for {typed_city.title() or 'that address'}. "
+                f"Survey cities: {', '.join(sorted(survey_cities.values()))}."
+            )
+
+    if chosen_city:
+        city_rows = three_modes[three_modes["city"] == chosen_city]
+        shares = (
+            city_rows["mode_primary"]
+            .value_counts(normalize=True)
+            .reindex(modes, fill_value=0)
+            * 100
+        )
+
+        fig, ax = plt.subplots()
+        ax.bar(shares.index, shares.values)
+        ax.set_title(f"{chosen_city}: primary commute mode")
+        ax.set_ylabel("% of responses")
+        ax.set_ylim(0, 100)
+        ax.bar_label(ax.containers[0], fmt="%.0f%%")
+        st.pyplot(fig)
+
+        st.caption(
+            f"Based on {len(city_rows):,} survey responses from {chosen_city} "
+            "whose primary mode was bus, drive, or walk."
+        )
+
 # Question
 st.write("## Do you plan to live on campus?")
 
