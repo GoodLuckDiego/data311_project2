@@ -72,7 +72,7 @@ HTA_GTFS_URLS = [
 # Optional second dataset: aggregated locations of survey responders.
 # ZIP-level geocoding is intentional to avoid displaying individual home addresses.
 POPULATION_RESPONDERS_CSV = Path(
-    "data/processed/population_addresses_cleaned_processed.csv"
+    "data_copy/processed/population_addresses_cleaned_processed.csv"
 )
 POPULATION_LOCATION_LEVEL = "zip"  # Supported: "zip" or "address".
 POPULATION_GEOCODE_CACHE = OUTPUT_DIR / "current_location_cache.csv"
@@ -1954,101 +1954,7 @@ if survey is not None:
             "whose primary mode was bus, drive, or walk."
         )
 
-    st.write("## Do you plan to live on campus?")
 
-    response = st.radio(
-        "Select your answer:",
-        ["Yes", "No"],
-        index=None,
-        horizontal=True,
-        key="live_on_campus_response",
-    )
-
-    np.random.seed(42)
-
-    commuting_times = np.random.normal(
-        25,
-        10,
-        100
-    )
-
-    commuting_times = np.clip(
-        commuting_times,
-        5,
-        60
-    )
-
-    if response == "Yes":
-
-        st.success(
-            "Good! You don't need to bring a car."
-        )
-
-    elif response == "No":
-
-        st.write("### Commuting Times Analysis")
-
-        avg_commute = float(
-            np.mean(commuting_times)
-        )
-
-        fig, ax = plt.subplots(
-            figsize=(10, 6)
-        )
-
-        ax.hist(
-            commuting_times,
-            bins=20,
-            edgecolor="black",
-            alpha=0.7,
-            color="steelblue",
-        )
-
-        ax.axvline(
-            avg_commute,
-            color="red",
-            linestyle="--",
-            linewidth=2,
-            label=f"Average: {avg_commute:.1f} minutes",
-        )
-
-        ax.set_xlabel(
-            "Commuting Time (minutes)",
-            fontsize=12
-        )
-
-        ax.set_ylabel(
-            "Frequency",
-            fontsize=12
-        )
-
-        ax.set_title(
-            "Distribution of Simulated Commuting Times",
-            fontsize=14,
-            fontweight="bold",
-        )
-
-        ax.legend()
-        ax.grid(alpha=0.3)
-
-        plt.tight_layout()
-
-        st.pyplot(fig)
-
-        plt.close(fig)
-
-        st.write(
-            f"**Average commuting time:** {avg_commute:.1f} minutes"
-        )
-
-    else:
-
-        st.info(
-            "Please select an answer above."
-        )
-
-
-  
 # TAB 2 — INTEGRATED COMMUTER SURVEY MAP
   
 
