@@ -17,3 +17,8 @@ Data 311 Project 2
 
 See [team contributions by stage and role](contributions.md).
 
+## Run the Dashboard
+- Install dependencies
+- Navigate to the top of the directory
+- Run the command:
+- streamlit run campus_living_decision_helper

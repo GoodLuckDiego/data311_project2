@@ -1,8 +1,270 @@
 ---
-title: "Project 2: Stage 1 Data Cleaning"
-author: "JDTD"
-format:
-  html:
-    embed-resources: true
+title: "Project 2 Cleaning Document"
+subtitle: "DATA 311 · Pattern for Project 2 Stage 1"
+format: html
+execute:
+  echo: false
+  warning: false
+  message: false
 jupyter: python3
 ---
+
+# Step 1 — Domain / observational unit
+
+- **Observational unit:** one row = one student, faculty, or staff/admin. 
+- **`pop_id`** should be unique and in the following format: `POP_<S for student, A for staff/admin, or F for faculty>_<series of number>`. 
+- **`role`** should be in: `student`, `faculty`, `staff/admin`.
+- **`current_city`** should be located within Humboldt County.
+- **`permanent_state`** should be a two character string.
+- **`permanent_zip`** should be a 5-digit series of numbers
+
+# Step 2 — Load raw data (never overwrite it)
+
+```{python}
+#| label: load-raw
+from pathlib import Path
+import pandas as pd
+
+raw_path = Path("../data/raw/population_addresses_messy.csv")
+raw = pd.read_csv(raw_path)
+print(f"Loaded raw file: {raw_path.resolve()}")
+print(f"Rows: {len(raw)}")
+raw
+```
+
+# Step 3 — Action items (write these before “fixing”)
+
+| ID | Problem observed | VDS trait | Planned action |
+|----|------------------|-----------|----------------|
+| A1 | Duplicate rows (exact copies) | nonstandard / incomplete keys | Drop extra copies; keep the first |
+| A2 | `role` uses mixed case / variants (`STUDENT`, `Studnet`, `Staff-Admin`) | inconsistent values | Standardize to `student` / `staff/admin` / `faculty` |
+| A3 | Address fields have leading/trailing spaces | improper type / format | remove spaces |
+| A4 | `current_city` / `permanent_city` use mixed case / misspellings (`Arcatra`, `Eurika`) and placeholders | inconsistent values | Standardize spelling, recode placeholders to missing |
+| A5 | `current_state` / `permanent_state` use mixed formats (`ca`, `California`, `CA.`) and placeholders | inconsistent values | Standardize to 2-letter codes; recode placeholders to missing |
+| A6 | Local `current_city` with `current_state` not `CA` | invalid value | Recode `current_state` to `CA` |
+| A7 | `current_street` / `permanent_street` have extra spaces and placeholders | improper type / format | remove spaces, recode placeholders to missing |
+| A8 | `current_city` / `current_zip` missing or not matching | incomplete data | Fill `current_zip` from city and `current_city` from ZIP |
+| A9 | `current_zip` / `permanent_zip` stored as `95521.0`, short ZIPs, placeholders | improper type / format | change to 5 digits, recode placeholders to missing |
+| A10 | `pop_id` prefix does not match `role` | nonstandard / incomplete keys | Assign new ID with the correct prefix |
+| A11 | Duplicate `pop_id` | nonstandard / incomplete keys | Assign new unique ID to later copies |
+# Step 4 — Clean + build a change / issue log
+
+Code is hidden in the rendered HTML (`echo: false` is set document-wide). What you should see below is the **log output**.
+
+```{python}
+#| label: clean-and-log
+import re
+from collections import defaultdict
+from IPython.display import display
+
+clean = raw.copy()
+log_rows = []
+
+
+def log(row_index, pop_id, column, old, new, action, note=""):
+    log_rows.append({
+        "row_index": row_index,
+        "pop_id": pop_id,
+        "column": column,
+        "old_value": old,
+        "new_value": new,
+        "action": action,
+        "note": note,
+    })
+
+def log_changes(before, columns, action, note):
+    as_text = lambda x: x.astype(object).where(x.notna(), "<NA>").astype(str)
+    for column in columns:
+        changed = as_text(before[column]) != as_text(clean[column])
+        for i in changed[changed].index:
+            log(i, before.at[i, "pop_id"], column, before.at[i, column], clean.at[i, column], action, note)
+
+PLACEHOLDERS = ["", "-", "unknown", "n/a", "na"]
+current_columns = ["current_street", "current_city", "current_state", "current_zip"]
+permanent_columns = ["permanent_street", "permanent_city", "permanent_state", "permanent_zip", "permanent_region"]
+address_columns = current_columns + permanent_columns
+
+# A1: exact duplicate rows
+duplicates = raw.duplicated(keep="first")
+for i in duplicates[duplicates].index:
+    log(i, raw.at[i, "pop_id"], "(entire row)", "duplicate row", "removed", "DROP", "Exact copy of an earlier row")
+clean = raw.drop_duplicates().copy()
+
+# A2: role
+before = clean.copy()
+clean.loc[clean["role"].str.startswith(("stu", "STU", "Stu")), "role"] = "student"
+clean.loc[clean["role"].str.startswith(("sta", "STA", "Sta")), "role"] = "staff/admin"
+clean.loc[clean["role"].str.startswith(("fac", "FAC", "Fac")), "role"] = "faculty"
+log_changes(before, ["role"], "STANDARDIZE", "Mapped to student / staff/admin / faculty")
+
+# A3: trim whitespace in address fields
+before = clean.copy()
+for column in address_columns:
+    clean[column] = clean[column].astype("string").str.strip()
+log_changes(before, address_columns, "STANDARDIZE", "Trimmed whitespace")
+
+# A4: city names
+city_mapping = {
+    "arcata": "Arcata", "arcatra": "Arcata",
+    "eureka": "Eureka", "eureaka": "Eureka", "eurika": "Eureka",
+    "mckinleyville": "McKinleyville", "mckinelyville": "McKinleyville",
+    "blue lake": "Blue Lake", "bluelake": "Blue Lake",
+    "trinidad": "Trinidad", "trinadad": "Trinidad",
+    "fortuna": "Fortuna", "fortunna": "Fortuna",
+    "glendale": "Glendale", "anaheim": "Anaheim", "fremont": "Fremont",
+    "los angeles": "Los Angeles", "pasadena": "Pasadena", "santa monica": "Santa Monica",
+    "daly city": "Daly City", "long beach": "Long Beach", "berkeley": "Berkeley",
+    "san francisco": "San Francisco", "oakland": "Oakland", "san jose": "San Jose",
+    "redding": "Redding", "ukiah": "Ukiah", "sacramento": "Sacramento",
+    "santa rosa": "Santa Rosa", "chico": "Chico", "boulder": "Boulder",
+    "salt lake city": "Salt Lake City", "portland": "Portland", "seattle": "Seattle",
+    "austin": "Austin", "national city": "National City", "brooklyn": "Brooklyn",
+    "phoenix": "Phoenix", "reno": "Reno", "boise": "Boise", "la mesa": "La Mesa",
+    "oceanside": "Oceanside", "escondido": "Escondido", "chula vista": "Chula Vista",
+    "san diego": "San Diego",
+}
+before = clean.copy()
+for column in ["current_city", "permanent_city"]:
+    normalized = clean[column].astype("string").str.strip().str.casefold()
+    normalized = normalized.mask(normalized.isin(PLACEHOLDERS))
+    clean[column] = normalized.map(city_mapping).where(normalized.isin(city_mapping), clean[column])
+    clean[column] = clean[column].mask(normalized.isin(PLACEHOLDERS))
+log_changes(before, ["current_city", "permanent_city"], "STANDARDIZE", "Fixed capitalization / spelling")
+
+# A5: states
+state_mapping = {"ca": "CA", "california": "CA", "or": "OR", "oregon": "OR"}
+before = clean.copy()
+for column in ["current_state", "permanent_state"]:
+    normalized = clean[column].astype("string").str.strip().str.casefold().str.replace(r"\.$", "", regex=True)
+    normalized = normalized.mask(normalized.isin(PLACEHOLDERS))
+    clean[column] = normalized.map(state_mapping).where(normalized.isin(state_mapping), clean[column])
+    clean[column] = clean[column].mask(normalized.isin(PLACEHOLDERS))
+log_changes(before, ["current_state", "permanent_state"], "STANDARDIZE", "2-letter state code")
+
+# A6: local current city -> CA
+california_cities = ["Arcata", "Eureka", "McKinleyville", "Blue Lake", "Trinidad", "Fortuna"]
+before = clean.copy()
+normalized = clean["current_city"].astype("string").str.strip().str.casefold()
+clean.loc[normalized.isin([c.casefold() for c in california_cities]), "current_state"] = "CA"
+log_changes(before, ["current_state"], "RECODE", "Local city, so state set to CA")
+
+# A7: streets
+before = clean.copy()
+for column in ["current_street", "permanent_street"]:
+    clean[column] = clean[column].astype("string").str.strip().str.replace(r"\s+", " ", regex=True)
+    clean[column] = clean[column].mask(clean[column].str.casefold().isin(PLACEHOLDERS))
+log_changes(before, ["current_street", "permanent_street"], "STANDARDIZE", "Collapsed spaces / placeholders to missing")
+
+# A8: current city <-> ZIP
+city_zip_mapping = {
+    "Arcata": "95521", "Eureka": "95501", "McKinleyville": "95519",
+    "Blue Lake": "95525", "Trinidad": "95570", "Fortuna": "95540",
+}
+zip_city_mapping = {z: c for c, z in city_zip_mapping.items()}
+city_lookup = {c.casefold(): z for c, z in city_zip_mapping.items()}
+before = clean.copy()
+normalized_city = clean["current_city"].astype("string").str.strip().str.casefold()
+normalized_zip = clean["current_zip"].astype("string").str.strip()
+city_mask = normalized_city.isin(city_lookup)
+clean.loc[city_mask, "current_zip"] = normalized_city.loc[city_mask].map(city_lookup)
+zip_mask = normalized_zip.isin(zip_city_mapping)
+clean.loc[zip_mask, "current_city"] = normalized_zip.loc[zip_mask].map(zip_city_mapping)
+log_changes(before, ["current_zip"], "RECODE", "ZIP set from city")
+log_changes(before, ["current_city"], "RECODE", "City set from ZIP")
+
+# A9: ZIP format
+before = clean.copy()
+for column in ["current_zip", "permanent_zip"]:
+    zip_values = clean[column].astype("string").str.strip()
+    zip_values = zip_values.mask(zip_values.str.casefold().isin(PLACEHOLDERS))
+    zip_values = zip_values.str.replace(r"^(\d+)\.0$", r"\1", regex=True)
+    short = zip_values.str.fullmatch(r"\d{1,4}", na=False)
+    zip_values.loc[short] = zip_values.loc[short].str.zfill(5)
+    clean[column] = zip_values
+log_changes(before, ["current_zip", "permanent_zip"], "PARSE", "5-digit text ZIP")
+
+# A10: pop_id prefix must match role
+role_prefix = {"student": "POP_S", "faculty": "POP_F", "staff/admin": "POP_SA"}
+before = clean.copy()
+clean["pop_id"] = clean["pop_id"].astype("string").str.strip()
+to_reassign = set()
+for position in range(len(clean)):
+    identifier = clean.iloc[position]["pop_id"]
+    prefix = role_prefix[clean.iloc[position]["role"]]
+    if not re.fullmatch(rf"^{re.escape(prefix)}_\d+$", identifier):
+        to_reassign.add(position)
+used_ids = set(clean["pop_id"].tolist())
+max_suffix = defaultdict(int)
+for identifier in used_ids:
+    match = re.fullmatch(r"^(POP_[A-Z]+)_(\d+)$", identifier)
+    if match:
+        max_suffix[match.group(1)] = max(max_suffix[match.group(1)], int(match.group(2)))
+id_col = clean.columns.get_loc("pop_id")
+for position in sorted(to_reassign):
+    prefix = role_prefix[clean.iloc[position]["role"]]
+    number = max_suffix[prefix] + 1
+    new_id = f"{prefix}_{number}"
+    while new_id in used_ids:
+        number += 1
+        new_id = f"{prefix}_{number}"
+    clean.iat[position, id_col] = new_id
+    used_ids.add(new_id)
+    max_suffix[prefix] = number
+log_changes(before, ["pop_id"], "RECODE", "New ID with prefix matching role")
+
+# A11: duplicate pop_id
+before = clean.copy()
+used_ids = set(clean["pop_id"].dropna())
+student_ids = [int(m.group(1)) for x in used_ids if (m := re.fullmatch(r"POP_S_(\d+)", x))]
+next_id = max(student_ids, default=0) + 1
+for index in clean.index[clean["pop_id"].duplicated(keep="first")]:
+    new_id = f"POP_S_{next_id}"
+    while new_id in used_ids:
+        next_id += 1
+        new_id = f"POP_S_{next_id}"
+    clean.at[index, "pop_id"] = new_id
+    used_ids.add(new_id)
+    next_id += 1
+log_changes(before, ["pop_id"], "RECODE", "Duplicate ID replaced with a new unique ID")
+
+change_log = pd.DataFrame(log_rows)
+print("Change / issue log (what a rendered Stage 1 doc should emphasize):")
+display(change_log)
+
+# Summary counts by variable (and by action type)
+print("\nSummary: number of logged issues/changes by variable")
+by_var = (
+    change_log.groupby("column", dropna=False)
+    .size()
+    .rename("n_log_rows")
+    .reset_index()
+    .sort_values("n_log_rows", ascending=False)
+)
+display(by_var)
+
+print("\nSummary: counts by variable × action")
+by_var_action = (
+    change_log.groupby(["column", "action"], dropna=False)
+    .size()
+    .rename("n")
+    .reset_index()
+    .sort_values(["column", "action"])
+)
+display(by_var_action)
+```
+
+# Step 5 — Save cleaned data beside the raw file
+
+```{python}
+#| label: write-clean
+out_path = Path("../processed/population_addresses_clean.csv")
+clean.to_csv(out_path, index=False)
+print(f"Wrote cleaned file: {out_path.resolve()}")
+print("Raw file left untouched:", raw_path.resolve())
+print("\nCleaned preview:")
+clean
+```
+
+# Takeaway for Project 2
+
+Your Stage 1 Quarto file (for example `analysis/01_clean_data.qmd`) should read like this: **text action items → hidden cleaning code → visible row-level change log + summary counts by variable → cleaned CSVs written to `data/cleaned/`**.
