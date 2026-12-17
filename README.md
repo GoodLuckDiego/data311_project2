@@ -21,4 +21,4 @@ See [team contributions by stage and role](contributions.md).
 - Install dependencies
 - Navigate to the top of the directory
 - Run the command:
-- streamlit run campus_living_decision_helper
+- streamlit run campus_living_decision_helper_with_responder_origins
